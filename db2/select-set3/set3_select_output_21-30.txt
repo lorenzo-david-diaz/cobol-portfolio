@@ -1,0 +1,183 @@
+SELECT * FROM PRACTICE.EMPLOYEE ORDER BY LASTNAME ASC
+
+EMPNO  FIRSTNME             LASTNAME                       WORKDEPT HIREDATE   JOB             EDLEVEL SEX BIRTHDATE  SALARY      BONUS       COMM        REPORTS_TO
+------ -------------------- ------------------------------ -------- ---------- --------------- ------- --- ---------- ----------- ----------- ----------- ----------
+000130 BRUCE                ADAMSON                        D21      12/02/2008 ANALYST              18 M   17/05/1977    55280,00      500,00     2022,00 000060    
+000100 SEAN                 CONNOR                         D21      05/12/2012 ANALYST              17 M   18/10/1981    49250,00           -           - 000060    
+000040 JOHN                 GEYER                          E11      17/08/1999 MANAGER              16 M   15/09/1955    80175,00      800,00     3214,00 000010    
+000010 CHRISTINE            HAAS                           A00      01/01/1995 MANAGER              18 F   24/08/1970   152750,00     1000,00     4220,00 -         
+000070 EILEEN               HENDERSON                      D11      15/08/2011 DESIGNER             16 F   15/05/1971    89750,00      600,00     2380,00 000050    
+000170 KIM                  JOHNSON                        B01      14/01/2019 ANALYST              19 F   22/11/1989    61200,00           -     2100,00 000020    
+000030 SALLY                KWAN                           A00      05/04/2005 ANALYST              20 F   11/05/1975    98250,00           -     3060,00 000010    
+000090 VINCENZO             LUCCHESSI                      D21      16/05/2010 CLERK                12 M   05/11/1979    66500,00           -     1900,00 000060    
+000120 HEATHER              NICHOLLS                       D21      15/12/2014 CLERK                12 F   19/01/1988    28420,00           -           - 000060    
+000140 ELIZABETH            PIANKA                         E11      11/10/2016 CLERK                12 F   12/04/1990    24680,00           -           - 000040    
+000060 EVA                  PULASKI                        D21      30/09/2006 MANAGER              16 F   26/05/1970    96170,00      700,00     2893,00 000010    
+000110 DELORES              QUINTANA                       D21      28/07/2013 CLERK                14 F   15/09/1985    23800,00           -     1904,00 000060    
+000180 CARLOS               RAMIREZ                        A00      06/09/2021 CLERK                12 M   09/03/1996    29500,00           -           - 000010    
+000160 DAVID                SANDERS                        E11      22/06/2020 ANALYST              18 M   03/02/1991    58300,00      400,00     1800,00 000040    
+000150 MARIA                SANTOS                         E11      01/03/2018 CLERK                14 F   30/07/1993    27900,00           -     1500,00 000040    
+000200 PETER                SMITH                          D11      08/05/2023 CLERK                14 M   17/06/1998    31750,00           -           - 000050    
+000080 THEODORE             SPENSER                        D11      19/06/2012 DESIGNER             14 M   18/12/1980    89750,00      500,00     2092,00 000050    
+000050 IRVING               STERN                          D11      14/09/2008 MANAGER              16 M   07/01/1975    72250,00      500,00     2580,00 000010    
+000020 MICHAEL              THOMPSON                       B01      10/10/2003 MANAGER              18 M   02/02/1978    94250,00      800,00     3300,00 000010    
+000190 LUCY                 WILSON                         D11      21/02/2022 DESIGNER             16 F   01/12/1994    54300,00      300,00           - 000050    
+
+  20 record(s) selected.
+
+
+SELECT * FROM PRACTICE.EMPLOYEE ORDER BY SALARY DESC
+
+EMPNO  FIRSTNME             LASTNAME                       WORKDEPT HIREDATE   JOB             EDLEVEL SEX BIRTHDATE  SALARY      BONUS       COMM        REPORTS_TO
+------ -------------------- ------------------------------ -------- ---------- --------------- ------- --- ---------- ----------- ----------- ----------- ----------
+000010 CHRISTINE            HAAS                           A00      01/01/1995 MANAGER              18 F   24/08/1970   152750,00     1000,00     4220,00 -         
+000030 SALLY                KWAN                           A00      05/04/2005 ANALYST              20 F   11/05/1975    98250,00           -     3060,00 000010    
+000060 EVA                  PULASKI                        D21      30/09/2006 MANAGER              16 F   26/05/1970    96170,00      700,00     2893,00 000010    
+000020 MICHAEL              THOMPSON                       B01      10/10/2003 MANAGER              18 M   02/02/1978    94250,00      800,00     3300,00 000010    
+000070 EILEEN               HENDERSON                      D11      15/08/2011 DESIGNER             16 F   15/05/1971    89750,00      600,00     2380,00 000050    
+000080 THEODORE             SPENSER                        D11      19/06/2012 DESIGNER             14 M   18/12/1980    89750,00      500,00     2092,00 000050    
+000040 JOHN                 GEYER                          E11      17/08/1999 MANAGER              16 M   15/09/1955    80175,00      800,00     3214,00 000010    
+000050 IRVING               STERN                          D11      14/09/2008 MANAGER              16 M   07/01/1975    72250,00      500,00     2580,00 000010    
+000090 VINCENZO             LUCCHESSI                      D21      16/05/2010 CLERK                12 M   05/11/1979    66500,00           -     1900,00 000060    
+000170 KIM                  JOHNSON                        B01      14/01/2019 ANALYST              19 F   22/11/1989    61200,00           -     2100,00 000020    
+000160 DAVID                SANDERS                        E11      22/06/2020 ANALYST              18 M   03/02/1991    58300,00      400,00     1800,00 000040    
+000130 BRUCE                ADAMSON                        D21      12/02/2008 ANALYST              18 M   17/05/1977    55280,00      500,00     2022,00 000060    
+000190 LUCY                 WILSON                         D11      21/02/2022 DESIGNER             16 F   01/12/1994    54300,00      300,00           - 000050    
+000100 SEAN                 CONNOR                         D21      05/12/2012 ANALYST              17 M   18/10/1981    49250,00           -           - 000060    
+000200 PETER                SMITH                          D11      08/05/2023 CLERK                14 M   17/06/1998    31750,00           -           - 000050    
+000180 CARLOS               RAMIREZ                        A00      06/09/2021 CLERK                12 M   09/03/1996    29500,00           -           - 000010    
+000120 HEATHER              NICHOLLS                       D21      15/12/2014 CLERK                12 F   19/01/1988    28420,00           -           - 000060    
+000150 MARIA                SANTOS                         E11      01/03/2018 CLERK                14 F   30/07/1993    27900,00           -     1500,00 000040    
+000140 ELIZABETH            PIANKA                         E11      11/10/2016 CLERK                12 F   12/04/1990    24680,00           -           - 000040    
+000110 DELORES              QUINTANA                       D21      28/07/2013 CLERK                14 F   15/09/1985    23800,00           -     1904,00 000060    
+
+  20 record(s) selected.
+
+
+SELECT * FROM PRACTICE.EMPLOYEE ORDER BY WORKDEPT, SALARY DESC
+
+EMPNO  FIRSTNME             LASTNAME                       WORKDEPT HIREDATE   JOB             EDLEVEL SEX BIRTHDATE  SALARY      BONUS       COMM        REPORTS_TO
+------ -------------------- ------------------------------ -------- ---------- --------------- ------- --- ---------- ----------- ----------- ----------- ----------
+000010 CHRISTINE            HAAS                           A00      01/01/1995 MANAGER              18 F   24/08/1970   152750,00     1000,00     4220,00 -         
+000030 SALLY                KWAN                           A00      05/04/2005 ANALYST              20 F   11/05/1975    98250,00           -     3060,00 000010    
+000180 CARLOS               RAMIREZ                        A00      06/09/2021 CLERK                12 M   09/03/1996    29500,00           -           - 000010    
+000020 MICHAEL              THOMPSON                       B01      10/10/2003 MANAGER              18 M   02/02/1978    94250,00      800,00     3300,00 000010    
+000170 KIM                  JOHNSON                        B01      14/01/2019 ANALYST              19 F   22/11/1989    61200,00           -     2100,00 000020    
+000070 EILEEN               HENDERSON                      D11      15/08/2011 DESIGNER             16 F   15/05/1971    89750,00      600,00     2380,00 000050    
+000080 THEODORE             SPENSER                        D11      19/06/2012 DESIGNER             14 M   18/12/1980    89750,00      500,00     2092,00 000050    
+000050 IRVING               STERN                          D11      14/09/2008 MANAGER              16 M   07/01/1975    72250,00      500,00     2580,00 000010    
+000190 LUCY                 WILSON                         D11      21/02/2022 DESIGNER             16 F   01/12/1994    54300,00      300,00           - 000050    
+000200 PETER                SMITH                          D11      08/05/2023 CLERK                14 M   17/06/1998    31750,00           -           - 000050    
+000060 EVA                  PULASKI                        D21      30/09/2006 MANAGER              16 F   26/05/1970    96170,00      700,00     2893,00 000010    
+000090 VINCENZO             LUCCHESSI                      D21      16/05/2010 CLERK                12 M   05/11/1979    66500,00           -     1900,00 000060    
+000130 BRUCE                ADAMSON                        D21      12/02/2008 ANALYST              18 M   17/05/1977    55280,00      500,00     2022,00 000060    
+000100 SEAN                 CONNOR                         D21      05/12/2012 ANALYST              17 M   18/10/1981    49250,00           -           - 000060    
+000120 HEATHER              NICHOLLS                       D21      15/12/2014 CLERK                12 F   19/01/1988    28420,00           -           - 000060    
+000110 DELORES              QUINTANA                       D21      28/07/2013 CLERK                14 F   15/09/1985    23800,00           -     1904,00 000060    
+000040 JOHN                 GEYER                          E11      17/08/1999 MANAGER              16 M   15/09/1955    80175,00      800,00     3214,00 000010    
+000160 DAVID                SANDERS                        E11      22/06/2020 ANALYST              18 M   03/02/1991    58300,00      400,00     1800,00 000040    
+000150 MARIA                SANTOS                         E11      01/03/2018 CLERK                14 F   30/07/1993    27900,00           -     1500,00 000040    
+000140 ELIZABETH            PIANKA                         E11      11/10/2016 CLERK                12 F   12/04/1990    24680,00           -           - 000040    
+
+  20 record(s) selected.
+
+
+SELECT * FROM PRACTICE.EMPLOYEE WHERE LASTNAME LIKE 'S%'
+
+EMPNO  FIRSTNME             LASTNAME                       WORKDEPT HIREDATE   JOB             EDLEVEL SEX BIRTHDATE  SALARY      BONUS       COMM        REPORTS_TO
+------ -------------------- ------------------------------ -------- ---------- --------------- ------- --- ---------- ----------- ----------- ----------- ----------
+000050 IRVING               STERN                          D11      14/09/2008 MANAGER              16 M   07/01/1975    72250,00      500,00     2580,00 000010    
+000080 THEODORE             SPENSER                        D11      19/06/2012 DESIGNER             14 M   18/12/1980    89750,00      500,00     2092,00 000050    
+000150 MARIA                SANTOS                         E11      01/03/2018 CLERK                14 F   30/07/1993    27900,00           -     1500,00 000040    
+000160 DAVID                SANDERS                        E11      22/06/2020 ANALYST              18 M   03/02/1991    58300,00      400,00     1800,00 000040    
+000200 PETER                SMITH                          D11      08/05/2023 CLERK                14 M   17/06/1998    31750,00           -           - 000050    
+
+  5 record(s) selected.
+
+
+SELECT * FROM PRACTICE.EMPLOYEE WHERE LASTNAME LIKE '%SON'
+
+EMPNO  FIRSTNME             LASTNAME                       WORKDEPT HIREDATE   JOB             EDLEVEL SEX BIRTHDATE  SALARY      BONUS       COMM        REPORTS_TO
+------ -------------------- ------------------------------ -------- ---------- --------------- ------- --- ---------- ----------- ----------- ----------- ----------
+000020 MICHAEL              THOMPSON                       B01      10/10/2003 MANAGER              18 M   02/02/1978    94250,00      800,00     3300,00 000010    
+000070 EILEEN               HENDERSON                      D11      15/08/2011 DESIGNER             16 F   15/05/1971    89750,00      600,00     2380,00 000050    
+000130 BRUCE                ADAMSON                        D21      12/02/2008 ANALYST              18 M   17/05/1977    55280,00      500,00     2022,00 000060    
+000170 KIM                  JOHNSON                        B01      14/01/2019 ANALYST              19 F   22/11/1989    61200,00           -     2100,00 000020    
+000190 LUCY                 WILSON                         D11      21/02/2022 DESIGNER             16 F   01/12/1994    54300,00      300,00           - 000050    
+
+  5 record(s) selected.
+
+
+SELECT * FROM PRACTICE.EMPLOYEE WHERE FIRSTNME LIKE '%A%'
+
+EMPNO  FIRSTNME             LASTNAME                       WORKDEPT HIREDATE   JOB             EDLEVEL SEX BIRTHDATE  SALARY      BONUS       COMM        REPORTS_TO
+------ -------------------- ------------------------------ -------- ---------- --------------- ------- --- ---------- ----------- ----------- ----------- ----------
+000020 MICHAEL              THOMPSON                       B01      10/10/2003 MANAGER              18 M   02/02/1978    94250,00      800,00     3300,00 000010    
+000030 SALLY                KWAN                           A00      05/04/2005 ANALYST              20 F   11/05/1975    98250,00           -     3060,00 000010    
+000060 EVA                  PULASKI                        D21      30/09/2006 MANAGER              16 F   26/05/1970    96170,00      700,00     2893,00 000010    
+000100 SEAN                 CONNOR                         D21      05/12/2012 ANALYST              17 M   18/10/1981    49250,00           -           - 000060    
+000120 HEATHER              NICHOLLS                       D21      15/12/2014 CLERK                12 F   19/01/1988    28420,00           -           - 000060    
+000140 ELIZABETH            PIANKA                         E11      11/10/2016 CLERK                12 F   12/04/1990    24680,00           -           - 000040    
+000150 MARIA                SANTOS                         E11      01/03/2018 CLERK                14 F   30/07/1993    27900,00           -     1500,00 000040    
+000160 DAVID                SANDERS                        E11      22/06/2020 ANALYST              18 M   03/02/1991    58300,00      400,00     1800,00 000040    
+000180 CARLOS               RAMIREZ                        A00      06/09/2021 CLERK                12 M   09/03/1996    29500,00           -           - 000010    
+
+  9 record(s) selected.
+
+
+SELECT * FROM PRACTICE.EMPLOYEE WHERE FIRSTNME LIKE '_____'
+
+EMPNO  FIRSTNME             LASTNAME                       WORKDEPT HIREDATE   JOB             EDLEVEL SEX BIRTHDATE  SALARY      BONUS       COMM        REPORTS_TO
+------ -------------------- ------------------------------ -------- ---------- --------------- ------- --- ---------- ----------- ----------- ----------- ----------
+000030 SALLY                KWAN                           A00      05/04/2005 ANALYST              20 F   11/05/1975    98250,00           -     3060,00 000010    
+000130 BRUCE                ADAMSON                        D21      12/02/2008 ANALYST              18 M   17/05/1977    55280,00      500,00     2022,00 000060    
+000150 MARIA                SANTOS                         E11      01/03/2018 CLERK                14 F   30/07/1993    27900,00           -     1500,00 000040    
+000160 DAVID                SANDERS                        E11      22/06/2020 ANALYST              18 M   03/02/1991    58300,00      400,00     1800,00 000040    
+000200 PETER                SMITH                          D11      08/05/2023 CLERK                14 M   17/06/1998    31750,00           -           - 000050    
+
+  5 record(s) selected.
+
+
+SELECT * FROM PRACTICE.EMPLOYEE WHERE COMM IS NULL
+
+EMPNO  FIRSTNME             LASTNAME                       WORKDEPT HIREDATE   JOB             EDLEVEL SEX BIRTHDATE  SALARY      BONUS       COMM        REPORTS_TO
+------ -------------------- ------------------------------ -------- ---------- --------------- ------- --- ---------- ----------- ----------- ----------- ----------
+000100 SEAN                 CONNOR                         D21      05/12/2012 ANALYST              17 M   18/10/1981    49250,00           -           - 000060    
+000120 HEATHER              NICHOLLS                       D21      15/12/2014 CLERK                12 F   19/01/1988    28420,00           -           - 000060    
+000140 ELIZABETH            PIANKA                         E11      11/10/2016 CLERK                12 F   12/04/1990    24680,00           -           - 000040    
+000180 CARLOS               RAMIREZ                        A00      06/09/2021 CLERK                12 M   09/03/1996    29500,00           -           - 000010    
+000190 LUCY                 WILSON                         D11      21/02/2022 DESIGNER             16 F   01/12/1994    54300,00      300,00           - 000050    
+000200 PETER                SMITH                          D11      08/05/2023 CLERK                14 M   17/06/1998    31750,00           -           - 000050    
+
+  6 record(s) selected.
+
+
+SELECT * FROM PRACTICE.EMPLOYEE WHERE BONUS IS NOT NULL
+
+EMPNO  FIRSTNME             LASTNAME                       WORKDEPT HIREDATE   JOB             EDLEVEL SEX BIRTHDATE  SALARY      BONUS       COMM        REPORTS_TO
+------ -------------------- ------------------------------ -------- ---------- --------------- ------- --- ---------- ----------- ----------- ----------- ----------
+000010 CHRISTINE            HAAS                           A00      01/01/1995 MANAGER              18 F   24/08/1970   152750,00     1000,00     4220,00 -         
+000020 MICHAEL              THOMPSON                       B01      10/10/2003 MANAGER              18 M   02/02/1978    94250,00      800,00     3300,00 000010    
+000040 JOHN                 GEYER                          E11      17/08/1999 MANAGER              16 M   15/09/1955    80175,00      800,00     3214,00 000010    
+000050 IRVING               STERN                          D11      14/09/2008 MANAGER              16 M   07/01/1975    72250,00      500,00     2580,00 000010    
+000060 EVA                  PULASKI                        D21      30/09/2006 MANAGER              16 F   26/05/1970    96170,00      700,00     2893,00 000010    
+000070 EILEEN               HENDERSON                      D11      15/08/2011 DESIGNER             16 F   15/05/1971    89750,00      600,00     2380,00 000050    
+000080 THEODORE             SPENSER                        D11      19/06/2012 DESIGNER             14 M   18/12/1980    89750,00      500,00     2092,00 000050    
+000130 BRUCE                ADAMSON                        D21      12/02/2008 ANALYST              18 M   17/05/1977    55280,00      500,00     2022,00 000060    
+000160 DAVID                SANDERS                        E11      22/06/2020 ANALYST              18 M   03/02/1991    58300,00      400,00     1800,00 000040    
+000190 LUCY                 WILSON                         D11      21/02/2022 DESIGNER             16 F   01/12/1994    54300,00      300,00           - 000050    
+
+  10 record(s) selected.
+
+
+SELECT * FROM PRACTICE.EMPLOYEE ORDER BY SALARY DESC FETCH FIRST 3 ROWS ONLY
+
+EMPNO  FIRSTNME             LASTNAME                       WORKDEPT HIREDATE   JOB             EDLEVEL SEX BIRTHDATE  SALARY      BONUS       COMM        REPORTS_TO
+------ -------------------- ------------------------------ -------- ---------- --------------- ------- --- ---------- ----------- ----------- ----------- ----------
+000010 CHRISTINE            HAAS                           A00      01/01/1995 MANAGER              18 F   24/08/1970   152750,00     1000,00     4220,00 -         
+000030 SALLY                KWAN                           A00      05/04/2005 ANALYST              20 F   11/05/1975    98250,00           -     3060,00 000010    
+000060 EVA                  PULASKI                        D21      30/09/2006 MANAGER              16 F   26/05/1970    96170,00      700,00     2893,00 000010    
+
+  3 record(s) selected.
+
+
