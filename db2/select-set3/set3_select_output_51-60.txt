@@ -1,0 +1,154 @@
+SET SCHEMA PRACTICE
+DB20000I  The SQL command completed successfully.
+
+SELECT WORKDEPT, COUNT(*) AS EMP_COUNT FROM PRACTICE.EMPLOYEE GROUP BY WORKDEPT HAVING COUNT(*) > 5
+
+WORKDEPT EMP_COUNT  
+-------- -----------
+D21                6
+
+  1 record(s) selected.
+
+
+SELECT WORKDEPT, CAST(ROUND(AVG(SALARY), 2) AS DECIMAL(10,2)) AS AVERAGE_SALARY FROM PRACTICE.EMPLOYEE GROUP BY WORKDEPT HAVING AVG(SALARY) > 55000
+
+WORKDEPT AVERAGE_SALARY
+-------- --------------
+A00            93500,00
+B01            77725,00
+D11            67560,00
+
+  3 record(s) selected.
+
+
+SELECT JOB,       SUM(SALARY + COALESCE(BONUS, 0) + COALESCE(COMM, 0)) AS TOTAL_SALARY_COST FROM   PRACTICE.EMPLOYEE GROUP BY JOB HAVING SUM(SALARY + COALESCE(BONUS, 0) + COALESCE(COMM, 0)) > 200000
+
+JOB             TOTAL_SALARY_COST                
+--------------- ---------------------------------
+ANALYST                                 332162,00
+CLERK                                   237854,00
+DESIGNER                                239672,00
+MANAGER                                 515602,00
+
+  4 record(s) selected.
+
+
+SELECT WORKDEPT, SEX, COUNT(*) AS TOTAL FROM PRACTICE.EMPLOYEE WHERE SEX IN ('F','M') GROUP BY WORKDEPT, SEX  ORDER BY WORKDEPT, SEX
+
+WORKDEPT SEX TOTAL      
+-------- --- -----------
+A00      F             2
+A00      M             1
+B01      F             1
+B01      M             1
+D11      F             2
+D11      M             3
+D21      F             3
+D21      M             3
+E11      F             2
+E11      M             2
+
+  10 record(s) selected.
+
+
+SELECT YEAR(HIREDATE) AS HIRE_YEAR, COUNT(*) AS EMPLOYEES_HIRED FROM PRACTICE.EMPLOYEE GROUP BY YEAR(HIREDATE) ORDER BY HIRE_YEAR
+
+HIRE_YEAR   EMPLOYEES_HIRED
+----------- ---------------
+       1995               1
+       1999               1
+       2003               1
+       2005               1
+       2006               1
+       2008               2
+       2010               1
+       2011               1
+       2012               2
+       2013               1
+       2014               1
+       2016               1
+       2018               1
+       2019               1
+       2020               1
+       2021               1
+       2022               1
+       2023               1
+
+  18 record(s) selected.
+
+
+SELECT EMPNO, SALARY, CASE WHEN SALARY < 30000 THEN 'LOW' WHEN SALARY BETWEEN 30000 AND 60000 THEN 'MEDIUM' WHEN SALARY > 60000 THEN 'HIGH' ELSE 'UNKNOWN' END AS SALARY_BAND FROM PRACTICE.EMPLOYEE
+
+EMPNO  SALARY      SALARY_BAND
+------ ----------- -----------
+000010   152750,00 HIGH       
+000020    94250,00 HIGH       
+000030    98250,00 HIGH       
+000040    80175,00 HIGH       
+000050    72250,00 HIGH       
+000060    96170,00 HIGH       
+000070    89750,00 HIGH       
+000080    89750,00 HIGH       
+000090    66500,00 HIGH       
+000100    49250,00 MEDIUM     
+000110    23800,00 LOW        
+000120    28420,00 LOW        
+000130    55280,00 MEDIUM     
+000140    24680,00 LOW        
+000150    27900,00 LOW        
+000160    58300,00 MEDIUM     
+000170    61200,00 HIGH       
+000180    29500,00 LOW        
+000190    54300,00 MEDIUM     
+000200    31750,00 MEDIUM     
+
+  20 record(s) selected.
+
+
+SELECT SALARY_BAND, COUNT(*) AS EMPLOYEE_COUNT FROM (SELECT CASE WHEN SALARY < 30000 THEN 'LOW' WHEN SALARY BETWEEN 30000 AND 60000 THEN 'MEDIUM' WHEN SALARY > 60000 THEN 'HIGH' ELSE 'UNKNOWN' END AS SALARY_BAND FROM PRACTICE.EMPLOYEE) AS T GROUP BY SALARY_BAND ORDER BY SALARY_BAND
+
+SALARY_BAND EMPLOYEE_COUNT
+----------- --------------
+HIGH                    10
+LOW                      5
+MEDIUM                   5
+
+  3 record(s) selected.
+
+
+SELECT WORKDEPT AS DEPARTMENT, COUNT(CASE WHEN SEX = 'F' THEN 1 END) AS FEMALE_COUNT, COUNT(CASE WHEN SEX = 'M' THEN 1 END) AS MALE_COUNT FROM PRACTICE.EMPLOYEE GROUP BY WORKDEPT ORDER BY WORKDEPT
+
+DEPARTMENT FEMALE_COUNT MALE_COUNT 
+---------- ------------ -----------
+A00                   2           1
+B01                   1           1
+D11                   2           3
+D21                   3           3
+E11                   2           2
+
+  5 record(s) selected.
+
+
+SELECT REGION, SUM(AMOUNT) AS TOTAL_SALES FROM PRACTICE.SALES GROUP BY REGION ORDER BY TOTAL_SALES DESC
+
+REGION     TOTAL_SALES                      
+---------- ---------------------------------
+NORTH                              198250,00
+SOUTH                              151400,00
+EAST                               107250,00
+WEST                                54550,00
+
+  4 record(s) selected.
+
+
+SELECT REGION, SUM(AMOUNT) AS TOTAL_SALES FROM PRACTICE.SALES GROUP BY REGION HAVING SUM(AMOUNT) > 100000 ORDER BY TOTAL_SALES DESC
+
+REGION     TOTAL_SALES                      
+---------- ---------------------------------
+NORTH                              198250,00
+SOUTH                              151400,00
+EAST                               107250,00
+
+  3 record(s) selected.
+
+
