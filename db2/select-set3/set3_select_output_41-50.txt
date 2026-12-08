@@ -1,0 +1,99 @@
+SELECT COUNT(*) AS NUMBER_OF_EMPLOYEES FROM PRACTICE.EMPLOYEE
+
+NUMBER_OF_EMPLOYEES
+-------------------
+                 20
+
+  1 record(s) selected.
+
+
+SELECT COUNT(COMM) AS EMPLOYEES_WITH_COMMISSION FROM PRACTICE.EMPLOYEE
+
+EMPLOYEES_WITH_COMMISSION
+-------------------------
+                       14
+
+  1 record(s) selected.
+
+
+SELECT MIN(SALARY) AS MIN_SALARY, MAX(SALARY) AS MAX_SALARY, DECIMAL(ROUND(AVG(SALARY), 2), 12, 2) AS AVERAGE_SALARY FROM PRACTICE.EMPLOYEE
+
+MIN_SALARY  MAX_SALARY  AVERAGE_SALARY
+----------- ----------- --------------
+   23800,00   152750,00       64211,25
+
+  1 record(s) selected.
+
+
+SELECT SUM(SALARY) AS TOTAL_SALARY_DEPARTMENT_D11 FROM PRACTICE.EMPLOYEE WHERE WORKDEPT = 'D11'
+
+TOTAL_SALARY_DEPARTMENT_D11      
+---------------------------------
+                        337800,00
+
+  1 record(s) selected.
+
+
+SELECT COUNT(DISTINCT JOB) AS NUMBER_OF_DISTINCT_JOBS FROM PRACTICE.EMPLOYEE
+
+NUMBER_OF_DISTINCT_JOBS
+-----------------------
+                      4
+
+  1 record(s) selected.
+
+
+SELECT MIN(HIREDATE) AS EARLIEST_HIRED_DATE, MAX(HIREDATE) AS LATEST_HIRED_DATE FROM PRACTICE.EMPLOYEE
+
+EARLIEST_HIRED_DATE LATEST_HIRED_DATE
+------------------- -----------------
+01/01/1995          08/05/2023       
+
+  1 record(s) selected.
+
+
+SELECT DECIMAL(ROUND(AVG(COALESCE(BONUS, 0)), 2), 12, 2) AS AVERAGE_BONUS FROM PRACTICE.EMPLOYEE
+
+AVERAGE_BONUS 
+--------------
+        305,00
+
+  1 record(s) selected.
+
+
+SELECT SEX, COUNT(*) AS COUNT FROM PRACTICE.EMPLOYEE GROUP BY SEX
+
+SEX COUNT      
+--- -----------
+F            10
+M            10
+
+  2 record(s) selected.
+
+
+SELECT WORKDEPT, DECIMAL(ROUND(AVG(SALARY), 2), 12, 2) AS AVG_SALARY FROM PRACTICE.EMPLOYEE GROUP BY WORKDEPT
+
+WORKDEPT AVG_SALARY    
+-------- --------------
+A00            93500,00
+B01            77725,00
+D11            67560,00
+D21            53236,67
+E11            47763,75
+
+  5 record(s) selected.
+
+
+SELECT WORKDEPT, COUNT(*) AS N, MIN(SALARY) AS MIN_SAL, MAX(SALARY) AS MAX_SAL FROM PRACTICE.EMPLOYEE GROUP BY WORKDEPT
+
+WORKDEPT N           MIN_SAL     MAX_SAL    
+-------- ----------- ----------- -----------
+A00                3    29500,00   152750,00
+B01                2    61200,00    94250,00
+D11                5    31750,00    89750,00
+D21                6    23800,00    96170,00
+E11                4    24680,00    80175,00
+
+  5 record(s) selected.
+
+
