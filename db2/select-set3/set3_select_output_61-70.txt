@@ -1,0 +1,218 @@
+SET SCHEMA PRACTICE
+DB20000I  The SQL command completed successfully.
+
+SELECT E.EMPNO, E.FIRSTNME, E.LASTNAME, D.DEPTNAME FROM   PRACTICE.EMPLOYEE E INNER JOIN PRACTICE.DEPARTMENT D        ON E.WORKDEPT = D.DEPTNO
+
+EMPNO  FIRSTNME             LASTNAME                       DEPTNAME                                
+------ -------------------- ------------------------------ ----------------------------------------
+000010 CHRISTINE            HAAS                           HEADQUARTERS                            
+000020 MICHAEL              THOMPSON                       PLANNING                                
+000030 SALLY                KWAN                           HEADQUARTERS                            
+000040 JOHN                 GEYER                          OPERATIONS                              
+000050 IRVING               STERN                          MANUFACTURING                           
+000060 EVA                  PULASKI                        ADMINISTRATION                          
+000070 EILEEN               HENDERSON                      MANUFACTURING                           
+000080 THEODORE             SPENSER                        MANUFACTURING                           
+000090 VINCENZO             LUCCHESSI                      ADMINISTRATION                          
+000100 SEAN                 CONNOR                         ADMINISTRATION                          
+000110 DELORES              QUINTANA                       ADMINISTRATION                          
+000120 HEATHER              NICHOLLS                       ADMINISTRATION                          
+000130 BRUCE                ADAMSON                        ADMINISTRATION                          
+000140 ELIZABETH            PIANKA                         OPERATIONS                              
+000150 MARIA                SANTOS                         OPERATIONS                              
+000160 DAVID                SANDERS                        OPERATIONS                              
+000170 KIM                  JOHNSON                        PLANNING                                
+000180 CARLOS               RAMIREZ                        HEADQUARTERS                            
+000190 LUCY                 WILSON                         MANUFACTURING                           
+000200 PETER                SMITH                          MANUFACTURING                           
+
+  20 record(s) selected.
+
+
+SELECT D.DEPTNO, D.DEPTNAME, E.FIRSTNME, E.LASTNAME FROM   PRACTICE.DEPARTMENT D LEFT JOIN PRACTICE.EMPLOYEE E       ON D.MGRNO = E.EMPNO  ORDER BY D.DEPTNO
+
+DEPTNO DEPTNAME                                 FIRSTNME             LASTNAME                      
+------ ---------------------------------------- -------------------- ------------------------------
+A00    HEADQUARTERS                             CHRISTINE            HAAS                          
+B01    PLANNING                                 MICHAEL              THOMPSON                      
+D11    MANUFACTURING                            IRVING               STERN                         
+D21    ADMINISTRATION                           EVA                  PULASKI                       
+E11    OPERATIONS                               JOHN                 GEYER                         
+F22    BRANCH OFFICE                            -                    -                             
+
+  6 record(s) selected.
+
+
+SELECT D.DEPTNO, D.DEPTNAME, E.EMPNO, E.LASTNAME FROM PRACTICE.DEPARTMENT D LEFT OUTER JOIN PRACTICE.EMPLOYEE E ON D.DEPTNO = E.WORKDEPT ORDER BY D.DEPTNO, E.EMPNO
+
+DEPTNO DEPTNAME                                 EMPNO  LASTNAME                      
+------ ---------------------------------------- ------ ------------------------------
+A00    HEADQUARTERS                             000010 HAAS                          
+A00    HEADQUARTERS                             000030 KWAN                          
+A00    HEADQUARTERS                             000180 RAMIREZ                       
+B01    PLANNING                                 000020 THOMPSON                      
+B01    PLANNING                                 000170 JOHNSON                       
+D11    MANUFACTURING                            000050 STERN                         
+D11    MANUFACTURING                            000070 HENDERSON                     
+D11    MANUFACTURING                            000080 SPENSER                       
+D11    MANUFACTURING                            000190 WILSON                        
+D11    MANUFACTURING                            000200 SMITH                         
+D21    ADMINISTRATION                           000060 PULASKI                       
+D21    ADMINISTRATION                           000090 LUCCHESSI                     
+D21    ADMINISTRATION                           000100 CONNOR                        
+D21    ADMINISTRATION                           000110 QUINTANA                      
+D21    ADMINISTRATION                           000120 NICHOLLS                      
+D21    ADMINISTRATION                           000130 ADAMSON                       
+E11    OPERATIONS                               000040 GEYER                         
+E11    OPERATIONS                               000140 PIANKA                        
+E11    OPERATIONS                               000150 SANTOS                        
+E11    OPERATIONS                               000160 SANDERS                       
+F22    BRANCH OFFICE                            -      -                             
+
+  21 record(s) selected.
+
+
+SELECT E.EMPNO, E.FIRSTNME, E.LASTNAME FROM PRACTICE.EMPLOYEE E LEFT JOIN PRACTICE.EMP_PROJ EP ON E.EMPNO = EP.EMPNO WHERE  EP.EMPNO IS NULL
+
+EMPNO  FIRSTNME             LASTNAME                      
+------ -------------------- ------------------------------
+000100 SEAN                 CONNOR                        
+000120 HEATHER              NICHOLLS                      
+000150 MARIA                SANTOS                        
+000180 CARLOS               RAMIREZ                       
+000200 PETER                SMITH                         
+
+  5 record(s) selected.
+
+
+SELECT P.PROJNO, P.PROJNAME, E.FIRSTNME, E.LASTNAME FROM PRACTICE.PROJECT P LEFT JOIN PRACTICE.EMPLOYEE E ON P.RESPEMP = E.EMPNO ORDER BY P.PROJNO
+
+PROJNO PROJNAME                                 FIRSTNME             LASTNAME                      
+------ ---------------------------------------- -------------------- ------------------------------
+AD1000 CORPORATE STRATEGY                       CHRISTINE            HAAS                          
+AD3100 ADMIN SERVICES                           MICHAEL              THOMPSON                      
+AD3110 GENERAL ADMIN SYSTEMS                    EVA                  PULASKI                       
+MA2100 WELD LINE AUTOMATION                     IRVING               STERN                         
+MA2110 WELD LINE PROGRAMMING                    EILEEN               HENDERSON                     
+OP1000 OPERATION SUPPORT                        JOHN                 GEYER                         
+PL2100 WELD LINE PLANNING                       SALLY                KWAN                          
+
+  7 record(s) selected.
+
+
+SELECT e.lastname, p.projname FROM  practice.employee e JOIN  practice.emp_proj ep ON ep.empno = e.empno JOIN   practice.project  p  ON p.projno = ep.projno ORDER BY e.lastname, p.projname
+
+LASTNAME                       PROJNAME                                
+------------------------------ ----------------------------------------
+ADAMSON                        GENERAL ADMIN SYSTEMS                   
+GEYER                          OPERATION SUPPORT                       
+HAAS                           CORPORATE STRATEGY                      
+HENDERSON                      WELD LINE AUTOMATION                    
+HENDERSON                      WELD LINE PROGRAMMING                   
+JOHNSON                        ADMIN SERVICES                          
+JOHNSON                        WELD LINE PLANNING                      
+KWAN                           CORPORATE STRATEGY                      
+KWAN                           WELD LINE PLANNING                      
+LUCCHESSI                      GENERAL ADMIN SYSTEMS                   
+PIANKA                         OPERATION SUPPORT                       
+PULASKI                        GENERAL ADMIN SYSTEMS                   
+QUINTANA                       GENERAL ADMIN SYSTEMS                   
+SANDERS                        OPERATION SUPPORT                       
+SPENSER                        WELD LINE PROGRAMMING                   
+STERN                          WELD LINE AUTOMATION                    
+THOMPSON                       ADMIN SERVICES                          
+WILSON                         WELD LINE PROGRAMMING                   
+
+  18 record(s) selected.
+
+
+SELECT e.lastname,  SUM(ep.hours) AS total_hours FROM practice.employee e JOIN   practice.emp_proj ep ON ep.empno = e.empno GROUP BY e.empno, e.lastname ORDER BY e.lastname
+
+LASTNAME                       TOTAL_HOURS                      
+------------------------------ ---------------------------------
+ADAMSON                                                   300,00
+GEYER                                                     150,00
+HAAS                                                      120,00
+HENDERSON                                                 450,00
+JOHNSON                                                   350,00
+KWAN                                                      380,00
+LUCCHESSI                                                 600,00
+PIANKA                                                    500,00
+PULASKI                                                   180,00
+QUINTANA                                                  450,00
+SANDERS                                                   400,00
+SPENSER                                                   500,00
+STERN                                                     120,00
+THOMPSON                                                  200,00
+WILSON                                                    420,00
+
+  15 record(s) selected.
+
+
+SELECT d.deptname, COUNT(e.empno) AS num_employees FROM practice.department d LEFT JOIN practice.employee e ON e.workdept = d.deptno GROUP BY d.deptno, d.deptname  ORDER BY d.deptname
+
+DEPTNAME                                 NUM_EMPLOYEES
+---------------------------------------- -------------
+ADMINISTRATION                                       6
+BRANCH OFFICE                                        0
+HEADQUARTERS                                         3
+MANUFACTURING                                        5
+OPERATIONS                                           4
+PLANNING                                             2
+
+  6 record(s) selected.
+
+
+SELECT e1.lastname AS employee1, e2.lastname AS employee2, e1.workdept FROM practice.employee e1 JOIN practice.employee e2 ON e2.workdept = e1.workdept AND e1.empno < e2.empno ORDER BY e1.workdept, e1.lastname, e2.lastname
+
+EMPLOYEE1                      EMPLOYEE2                      WORKDEPT
+------------------------------ ------------------------------ --------
+HAAS                           KWAN                           A00     
+HAAS                           RAMIREZ                        A00     
+KWAN                           RAMIREZ                        A00     
+THOMPSON                       JOHNSON                        B01     
+HENDERSON                      SMITH                          D11     
+HENDERSON                      SPENSER                        D11     
+HENDERSON                      WILSON                         D11     
+SPENSER                        SMITH                          D11     
+SPENSER                        WILSON                         D11     
+STERN                          HENDERSON                      D11     
+STERN                          SMITH                          D11     
+STERN                          SPENSER                        D11     
+STERN                          WILSON                         D11     
+WILSON                         SMITH                          D11     
+CONNOR                         ADAMSON                        D21     
+CONNOR                         NICHOLLS                       D21     
+CONNOR                         QUINTANA                       D21     
+LUCCHESSI                      ADAMSON                        D21     
+LUCCHESSI                      CONNOR                         D21     
+LUCCHESSI                      NICHOLLS                       D21     
+LUCCHESSI                      QUINTANA                       D21     
+NICHOLLS                       ADAMSON                        D21     
+PULASKI                        ADAMSON                        D21     
+PULASKI                        CONNOR                         D21     
+PULASKI                        LUCCHESSI                      D21     
+PULASKI                        NICHOLLS                       D21     
+PULASKI                        QUINTANA                       D21     
+QUINTANA                       ADAMSON                        D21     
+QUINTANA                       NICHOLLS                       D21     
+GEYER                          PIANKA                         E11     
+GEYER                          SANDERS                        E11     
+GEYER                          SANTOS                         E11     
+PIANKA                         SANDERS                        E11     
+PIANKA                         SANTOS                         E11     
+SANTOS                         SANDERS                        E11     
+
+  35 record(s) selected.
+
+
+SELECT e.lastname AS employee, e.salary AS employee_salary, m.lastname AS manager, m.salary AS manager_salary, d.deptname FROM practice.employee e JOIN   practice.department d ON d.deptno = e.workdept JOIN practice.employee m  ON m.empno  = d.mgrno WHERE  e.salary > m.salary ORDER BY d.deptname, e.lastname
+
+EMPLOYEE                       EMPLOYEE_SALARY MANAGER                        MANAGER_SALARY DEPTNAME                                
+------------------------------ --------------- ------------------------------ -------------- ----------------------------------------
+HENDERSON                             89750,00 STERN                                72250,00 MANUFACTURING                           
+SPENSER                               89750,00 STERN                                72250,00 MANUFACTURING                           
+
+  2 record(s) selected.
+
+
