@@ -1,0 +1,304 @@
+SET SCHEMA PRACTICE
+DB20000I  The SQL command completed successfully.
+
+SELECT ROW_NUMBER() OVER (ORDER BY SALARY DESC, EMPNO) AS RANKING, EMPNO, LASTNAME, SALARY FROM PRACTICE.EMPLOYEE ORDER BY RANKING
+
+RANKING              EMPNO  LASTNAME                       SALARY     
+-------------------- ------ ------------------------------ -----------
+                   1 000010 HAAS                             152750,00
+                   2 000030 KWAN                              98250,00
+                   3 000060 PULASKI                           96170,00
+                   4 000020 THOMPSON                          94250,00
+                   5 000070 HENDERSON                         89750,00
+                   6 000080 SPENSER                           89750,00
+                   7 000040 GEYER                             80175,00
+                   8 000050 STERN                             72250,00
+                   9 000090 LUCCHESSI                         66500,00
+                  10 000170 JOHNSON                           61200,00
+                  11 000160 SANDERS                           58300,00
+                  12 000130 ADAMSON                           55280,00
+                  13 000190 WILSON                            54300,00
+                  14 000100 CONNOR                            49250,00
+                  15 000200 SMITH                             31750,00
+                  16 000180 RAMIREZ                           29500,00
+                  17 000120 NICHOLLS                          28420,00
+                  18 000150 SANTOS                            27900,00
+                  19 000140 PIANKA                            24680,00
+                  20 000110 QUINTANA                          23800,00
+
+  20 record(s) selected.
+
+
+SELECT WORKDEPT, EMPNO, LASTNAME, SALARY, RANK() OVER (PARTITION BY WORKDEPT ORDER BY SALARY DESC) AS RANK_IN_DEPT, DENSE_RANK() OVER (PARTITION BY WORKDEPT ORDER BY SALARY DESC) AS DENSE_RANK_IN_DEPT FROM PRACTICE.EMPLOYEE ORDER BY WORKDEPT, RANK_IN_DEPT, EMPNO
+
+WORKDEPT EMPNO  LASTNAME                       SALARY      RANK_IN_DEPT         DENSE_RANK_IN_DEPT  
+-------- ------ ------------------------------ ----------- -------------------- --------------------
+A00      000010 HAAS                             152750,00                    1                    1
+A00      000030 KWAN                              98250,00                    2                    2
+A00      000180 RAMIREZ                           29500,00                    3                    3
+B01      000020 THOMPSON                          94250,00                    1                    1
+B01      000170 JOHNSON                           61200,00                    2                    2
+D11      000070 HENDERSON                         89750,00                    1                    1
+D11      000080 SPENSER                           89750,00                    1                    1
+D11      000050 STERN                             72250,00                    3                    2
+D11      000190 WILSON                            54300,00                    4                    3
+D11      000200 SMITH                             31750,00                    5                    4
+D21      000060 PULASKI                           96170,00                    1                    1
+D21      000090 LUCCHESSI                         66500,00                    2                    2
+D21      000130 ADAMSON                           55280,00                    3                    3
+D21      000100 CONNOR                            49250,00                    4                    4
+D21      000120 NICHOLLS                          28420,00                    5                    5
+D21      000110 QUINTANA                          23800,00                    6                    6
+E11      000040 GEYER                             80175,00                    1                    1
+E11      000160 SANDERS                           58300,00                    2                    2
+E11      000150 SANTOS                            27900,00                    3                    3
+E11      000140 PIANKA                            24680,00                    4                    4
+
+  20 record(s) selected.
+
+
+WITH RANKED AS (SELECT WORKDEPT, EMPNO, LASTNAME, SALARY, RANK() OVER (PARTITION BY WORKDEPT ORDER BY SALARY DESC) AS RANK_IN_DEPT FROM PRACTICE.EMPLOYEE) SELECT WORKDEPT, RANK_IN_DEPT, EMPNO, LASTNAME, SALARY FROM RANKED WHERE RANK_IN_DEPT <= 3 ORDER BY WORKDEPT, RANK_IN_DEPT, EMPNO
+
+WORKDEPT RANK_IN_DEPT         EMPNO  LASTNAME                       SALARY     
+-------- -------------------- ------ ------------------------------ -----------
+A00                         1 000010 HAAS                             152750,00
+A00                         2 000030 KWAN                              98250,00
+A00                         3 000180 RAMIREZ                           29500,00
+B01                         1 000020 THOMPSON                          94250,00
+B01                         2 000170 JOHNSON                           61200,00
+D11                         1 000070 HENDERSON                         89750,00
+D11                         1 000080 SPENSER                           89750,00
+D11                         3 000050 STERN                             72250,00
+D21                         1 000060 PULASKI                           96170,00
+D21                         2 000090 LUCCHESSI                         66500,00
+D21                         3 000130 ADAMSON                           55280,00
+E11                         1 000040 GEYER                             80175,00
+E11                         2 000160 SANDERS                           58300,00
+E11                         3 000150 SANTOS                            27900,00
+
+  14 record(s) selected.
+
+
+SELECT SALE_ID, SALES_DATE, EMPNO, REGION, AMOUNT, SUM(AMOUNT) OVER (ORDER BY SALES_DATE, SALE_ID ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS RUNNING_TOTAL FROM PRACTICE.SALES ORDER BY SALES_DATE, SALE_ID
+
+SALE_ID     SALES_DATE EMPNO  REGION     AMOUNT        RUNNING_TOTAL                    
+----------- ---------- ------ ---------- ------------- ---------------------------------
+          1 15/01/2025 000030 NORTH           18500,00                          18500,00
+          2 28/01/2025 000160 SOUTH           22000,00                          40500,00
+          3 10/02/2025 000170 EAST            15250,00                          55750,00
+          4 22/02/2025 000030 NORTH           30500,00                          86250,00
+          5 05/03/2025 000150 WEST            12800,00                          99050,00
+          6 19/03/2025 000160 SOUTH           27400,00                         126450,00
+          7 02/04/2025 000170 EAST            19900,00                         146350,00
+          8 25/04/2025 000030 NORTH           41000,00                         187350,00
+          9 08/05/2025 000150 WEST             9800,00                         197150,00
+         10 30/05/2025 000160 SOUTH           33200,00                         230350,00
+         11 14/06/2025 000170 EAST            24600,00                         254950,00
+         12 01/07/2025 000030 NORTH           28750,00                         283700,00
+         13 19/07/2025 000150 WEST            14300,00                         298000,00
+         14 07/08/2025 000160 SOUTH           38900,00                         336900,00
+         15 12/09/2025 000170 EAST            21100,00                         358000,00
+         16 03/10/2025 000030 NORTH           35200,00                         393200,00
+         17 20/01/2026 000160 SOUTH           29900,00                         423100,00
+         18 11/02/2026 000170 EAST            26400,00                         449500,00
+         19 09/03/2026 000150 WEST            17650,00                         467150,00
+         20 15/04/2026 000030 NORTH           44300,00                         511450,00
+
+  20 record(s) selected.
+
+
+SELECT EMPNO, SALE_ID, SALES_DATE, AMOUNT, LAG(AMOUNT) OVER (PARTITION BY EMPNO ORDER BY SALES_DATE, SALE_ID) AS PREVIOUS_AMOUNT, AMOUNT - LAG(AMOUNT) OVER (PARTITION BY EMPNO ORDER BY SALES_DATE, SALE_ID) AS CHANGE_AMOUNT FROM PRACTICE.SALES ORDER BY EMPNO, SALES_DATE, SALE_ID
+
+EMPNO  SALE_ID     SALES_DATE AMOUNT        PREVIOUS_AMOUNT CHANGE_AMOUNT 
+------ ----------- ---------- ------------- --------------- --------------
+000030           1 15/01/2025      18500,00               -              -
+000030           4 22/02/2025      30500,00        18500,00       12000,00
+000030           8 25/04/2025      41000,00        30500,00       10500,00
+000030          12 01/07/2025      28750,00        41000,00      -12250,00
+000030          16 03/10/2025      35200,00        28750,00        6450,00
+000030          20 15/04/2026      44300,00        35200,00        9100,00
+000150           5 05/03/2025      12800,00               -              -
+000150           9 08/05/2025       9800,00        12800,00       -3000,00
+000150          13 19/07/2025      14300,00         9800,00        4500,00
+000150          19 09/03/2026      17650,00        14300,00        3350,00
+000160           2 28/01/2025      22000,00               -              -
+000160           6 19/03/2025      27400,00        22000,00        5400,00
+000160          10 30/05/2025      33200,00        27400,00        5800,00
+000160          14 07/08/2025      38900,00        33200,00        5700,00
+000160          17 20/01/2026      29900,00        38900,00       -9000,00
+000170           3 10/02/2025      15250,00               -              -
+000170           7 02/04/2025      19900,00        15250,00        4650,00
+000170          11 14/06/2025      24600,00        19900,00        4700,00
+000170          15 12/09/2025      21100,00        24600,00       -3500,00
+000170          18 11/02/2026      26400,00        21100,00        5300,00
+
+  20 record(s) selected.
+
+
+WITH MONTHLY AS (SELECT YEAR(SALES_DATE) AS SALES_YEAR, MONTH(SALES_DATE) AS SALES_MONTH, SUM(AMOUNT) AS MONTH_TOTAL FROM PRACTICE.SALES GROUP BY YEAR(SALES_DATE), MONTH(SALES_DATE)) SELECT SALES_YEAR, SALES_MONTH, MONTH_TOTAL, DECIMAL(ROUND(AVG(DECIMAL(MONTH_TOTAL, 15, 2)) OVER (ORDER BY SALES_YEAR, SALES_MONTH ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2), 12, 2) AS MOVING_AVG_3M FROM MONTHLY ORDER BY SALES_YEAR, SALES_MONTH
+
+SALES_YEAR  SALES_MONTH MONTH_TOTAL                       MOVING_AVG_3M 
+----------- ----------- --------------------------------- --------------
+       2025           1                          40500,00       40500,00
+       2025           2                          45750,00       43125,00
+       2025           3                          40200,00       42150,00
+       2025           4                          60900,00       48950,00
+       2025           5                          43000,00       48033,33
+       2025           6                          24600,00       42833,33
+       2025           7                          43050,00       36883,33
+       2025           8                          38900,00       35516,67
+       2025           9                          21100,00       34350,00
+       2025          10                          35200,00       31733,33
+       2026           1                          29900,00       28733,33
+       2026           2                          26400,00       30500,00
+       2026           3                          17650,00       24650,00
+       2026           4                          44300,00       29450,00
+
+  14 record(s) selected.
+
+
+WITH QUARTILES AS (SELECT EMPNO, SALARY, NTILE(4) OVER (ORDER BY SALARY) AS QUARTILE FROM PRACTICE.EMPLOYEE) SELECT QUARTILE, COUNT(*) AS EMPLOYEES, MIN(SALARY) AS MIN_SALARY, MAX(SALARY) AS MAX_SALARY FROM QUARTILES GROUP BY QUARTILE ORDER BY QUARTILE
+
+QUARTILE    EMPLOYEES   MIN_SALARY  MAX_SALARY 
+----------- ----------- ----------- -----------
+          1           5    23800,00    29500,00
+          2           5    31750,00    58300,00
+          3           5    61200,00    89750,00
+          4           5    89750,00   152750,00
+
+  4 record(s) selected.
+
+
+WITH NUMS (N) AS (SELECT 1 FROM SYSIBM.SYSDUMMY1 UNION ALL SELECT N + 1 FROM NUMS WHERE N < 20) SELECT N FROM NUMS
+
+N          
+-----------
+          1
+          2
+          3
+          4
+          5
+          6
+          7
+          8
+          9
+         10
+         11
+         12
+         13
+         14
+         15
+         16
+         17
+         18
+         19
+         20
+
+  20 record(s) selected.
+
+
+WITH DAYS_OF_MONTH (D) AS (SELECT CURRENT DATE - (DAY(CURRENT DATE) - 1) DAYS FROM SYSIBM.SYSDUMMY1 UNION ALL SELECT D + 1 DAY FROM DAYS_OF_MONTH WHERE D + 1 DAY <= LAST_DAY(CURRENT DATE)) SELECT D AS MONTH_DATE FROM DAYS_OF_MONTH
+
+MONTH_DATE
+----------
+SQL0347W  The recursive common table expression "PRACTICE.DAYS_OF_MONTH" may 
+contain an infinite loop.  SQLSTATE=01605
+
+01/12/2026
+02/12/2026
+03/12/2026
+04/12/2026
+05/12/2026
+06/12/2026
+07/12/2026
+08/12/2026
+09/12/2026
+10/12/2026
+11/12/2026
+12/12/2026
+13/12/2026
+14/12/2026
+15/12/2026
+16/12/2026
+17/12/2026
+18/12/2026
+19/12/2026
+20/12/2026
+21/12/2026
+22/12/2026
+23/12/2026
+24/12/2026
+25/12/2026
+26/12/2026
+27/12/2026
+28/12/2026
+29/12/2026
+30/12/2026
+31/12/2026
+
+  31 record(s) selected with 1 warning messages printed.
+
+
+WITH REPORTS (EMPNO, LASTNAME, REPORTS_TO, LEVEL_NO) AS (SELECT EMPNO, LASTNAME, REPORTS_TO, 1 FROM PRACTICE.EMPLOYEE WHERE REPORTS_TO = '000010' UNION ALL SELECT E.EMPNO, E.LASTNAME, E.REPORTS_TO, R.LEVEL_NO + 1 FROM PRACTICE.EMPLOYEE E, REPORTS R WHERE E.REPORTS_TO = R.EMPNO) SELECT LEVEL_NO, EMPNO, LASTNAME, REPORTS_TO FROM REPORTS ORDER BY LEVEL_NO, EMPNO
+
+LEVEL_NO    EMPNO  LASTNAME                       REPORTS_TO
+----------- ------ ------------------------------ ----------
+SQL0347W  The recursive common table expression "PRACTICE.REPORTS" may contain 
+an infinite loop.  SQLSTATE=01605
+
+          1 000020 THOMPSON                       000010    
+          1 000030 KWAN                           000010    
+          1 000040 GEYER                          000010    
+          1 000050 STERN                          000010    
+          1 000060 PULASKI                        000010    
+          1 000180 RAMIREZ                        000010    
+          2 000070 HENDERSON                      000050    
+          2 000080 SPENSER                        000050    
+          2 000090 LUCCHESSI                      000060    
+          2 000100 CONNOR                         000060    
+          2 000110 QUINTANA                       000060    
+          2 000120 NICHOLLS                       000060    
+          2 000130 ADAMSON                        000060    
+          2 000140 PIANKA                         000040    
+          2 000150 SANTOS                         000040    
+          2 000160 SANDERS                        000040    
+          2 000170 JOHNSON                        000020    
+          2 000190 WILSON                         000050    
+          2 000200 SMITH                          000050    
+
+  19 record(s) selected with 1 warning messages printed.
+
+
+SELECT T.REGION, T.SALES_YEAR, T.TOTAL_SALES, CASE WHEN T.G_REGION = 1 THEN 'GRAND TOTAL' WHEN T.G_YEAR = 1 THEN 'REGION SUBTOTAL' ELSE 'DETAIL' END AS ROW_TYPE FROM (SELECT REGION, YEAR(SALES_DATE) AS SALES_YEAR, SUM(AMOUNT) AS TOTAL_SALES, GROUPING(REGION) AS G_REGION, GROUPING(YEAR(SALES_DATE)) AS G_YEAR FROM PRACTICE.SALES GROUP BY ROLLUP (REGION, YEAR(SALES_DATE))) AS T ORDER BY T.G_REGION, T.REGION, T.G_YEAR, T.SALES_YEAR
+
+REGION     SALES_YEAR  TOTAL_SALES                       ROW_TYPE       
+---------- ----------- --------------------------------- ---------------
+EAST              2025                          80850,00 DETAIL         
+EAST              2026                          26400,00 DETAIL         
+EAST                 -                         107250,00 REGION SUBTOTAL
+NORTH             2025                         153950,00 DETAIL         
+NORTH             2026                          44300,00 DETAIL         
+NORTH                -                         198250,00 REGION SUBTOTAL
+SOUTH             2025                         121500,00 DETAIL         
+SOUTH             2026                          29900,00 DETAIL         
+SOUTH                -                         151400,00 REGION SUBTOTAL
+WEST              2025                          36900,00 DETAIL         
+WEST              2026                          17650,00 DETAIL         
+WEST                 -                          54550,00 REGION SUBTOTAL
+-                    -                         511450,00 GRAND TOTAL    
+
+  13 record(s) selected.
+
+
+SELECT REGION, CAST(LISTAGG(LASTNAME, ', ') WITHIN GROUP (ORDER BY LASTNAME) AS VARCHAR(100)) AS EMPLOYEES FROM (SELECT DISTINCT S.REGION, E.LASTNAME FROM PRACTICE.SALES S JOIN PRACTICE.EMPLOYEE E ON E.EMPNO = S.EMPNO) AS T GROUP BY REGION ORDER BY REGION
+
+REGION     EMPLOYEES                                                                                           
+---------- ----------------------------------------------------------------------------------------------------
+EAST       JOHNSON                                                                                             
+NORTH      KWAN                                                                                                
+SOUTH      SANDERS                                                                                             
+WEST       SANTOS                                                                                              
+
+  4 record(s) selected.
+
+
