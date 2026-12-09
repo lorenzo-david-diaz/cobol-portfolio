@@ -1,0 +1,201 @@
+SET SCHEMA PRACTICE
+DB20000I  The SQL command completed successfully.
+
+SELECT LASTNAME FROM PRACTICE.EMPLOYEE UNION SELECT M.LASTNAME FROM (SELECT E.LASTNAME FROM PRACTICE.EMPLOYEE E JOIN PRACTICE.DEPARTMENT D ON D.MGRNO = E.EMPNO) AS M ORDER BY LASTNAME
+
+LASTNAME                      
+------------------------------
+ADAMSON                       
+CONNOR                        
+GEYER                         
+HAAS                          
+HENDERSON                     
+JOHNSON                       
+KWAN                          
+LUCCHESSI                     
+NICHOLLS                      
+PIANKA                        
+PULASKI                       
+QUINTANA                      
+RAMIREZ                       
+SANDERS                       
+SANTOS                        
+SMITH                         
+SPENSER                       
+STERN                         
+THOMPSON                      
+WILSON                        
+
+  20 record(s) selected.
+
+
+SELECT EMPNO FROM PRACTICE.EMPLOYEE UNION ALL SELECT EMPNO FROM PRACTICE.SALES ORDER BY EMPNO
+
+EMPNO 
+------
+000010
+000020
+000030
+000030
+000030
+000030
+000030
+000030
+000030
+000040
+000050
+000060
+000070
+000080
+000090
+000100
+000110
+000120
+000130
+000140
+000150
+000150
+000150
+000150
+000150
+000160
+000160
+000160
+000160
+000160
+000160
+000170
+000170
+000170
+000170
+000170
+000170
+000180
+000190
+000200
+
+  40 record(s) selected.
+
+
+SELECT EMPNO FROM PRACTICE.EMPLOYEE INTERSECT SELECT EMPNO FROM PRACTICE.SALES ORDER BY EMPNO
+
+EMPNO 
+------
+000030
+000150
+000160
+000170
+
+  4 record(s) selected.
+
+
+SELECT EMPNO FROM PRACTICE.EMPLOYEE EXCEPT SELECT EMPNO FROM PRACTICE.SALES ORDER BY EMPNO
+
+EMPNO 
+------
+000010
+000020
+000040
+000050
+000060
+000070
+000080
+000090
+000100
+000110
+000120
+000130
+000140
+000180
+000190
+000200
+
+  16 record(s) selected.
+
+
+SELECT T.WORKDEPT, T.AVG_SALARY FROM (SELECT WORKDEPT, DECIMAL(ROUND(AVG(SALARY), 2), 11, 2) AS AVG_SALARY FROM PRACTICE.EMPLOYEE GROUP BY WORKDEPT) AS T WHERE T.AVG_SALARY > (SELECT AVG(T2.AVG_SALARY) FROM (SELECT WORKDEPT, DECIMAL(ROUND(AVG(SALARY), 2), 11, 2) AS AVG_SALARY FROM PRACTICE.EMPLOYEE GROUP BY WORKDEPT) AS T2) ORDER BY T.WORKDEPT
+
+WORKDEPT AVG_SALARY   
+-------- -------------
+A00           93500,00
+B01           77725,00
+
+  2 record(s) selected.
+
+
+WITH SALES_TOTAL AS (SELECT EMPNO, SUM(AMOUNT) AS TOTAL_SALES FROM PRACTICE.SALES GROUP BY EMPNO) SELECT E.EMPNO, E.FIRSTNME, E.LASTNAME, S.TOTAL_SALES FROM SALES_TOTAL S JOIN PRACTICE.EMPLOYEE E ON E.EMPNO = S.EMPNO ORDER BY S.TOTAL_SALES DESC
+
+EMPNO  FIRSTNME             LASTNAME                       TOTAL_SALES                      
+------ -------------------- ------------------------------ ---------------------------------
+000030 SALLY                KWAN                                                   198250,00
+000160 DAVID                SANDERS                                                151400,00
+000170 KIM                  JOHNSON                                                107250,00
+000150 MARIA                SANTOS                                                  54550,00
+
+  4 record(s) selected.
+
+
+WITH REGION_TOTAL AS (SELECT REGION, SUM(AMOUNT) AS TOTAL_SALES FROM PRACTICE.SALES GROUP BY REGION), GRAND_TOTAL AS (SELECT SUM(AMOUNT) AS GRAND_SALES FROM PRACTICE.SALES) SELECT R.REGION, R.TOTAL_SALES, DECIMAL(ROUND(DECIMAL(R.TOTAL_SALES, 15, 2) * 100 / DECIMAL(G.GRAND_SALES, 15, 2), 2), 5, 2) AS PERCENT_OF_TOTAL FROM REGION_TOTAL R CROSS JOIN GRAND_TOTAL G ORDER BY R.TOTAL_SALES DESC
+
+REGION     TOTAL_SALES                       PERCENT_OF_TOTAL
+---------- --------------------------------- ----------------
+NORTH                              198250,00            38,76
+SOUTH                              151400,00            29,60
+EAST                               107250,00            20,97
+WEST                                54550,00            10,67
+
+  4 record(s) selected.
+
+
+SELECT E.WORKDEPT, E.EMPNO, E.LASTNAME, E.SALARY FROM PRACTICE.EMPLOYEE E WHERE E.SALARY = (SELECT MAX(E2.SALARY) FROM PRACTICE.EMPLOYEE E2 WHERE E2.WORKDEPT = E.WORKDEPT) ORDER BY E.WORKDEPT, E.LASTNAME
+
+WORKDEPT EMPNO  LASTNAME                       SALARY     
+-------- ------ ------------------------------ -----------
+A00      000010 HAAS                             152750,00
+B01      000020 THOMPSON                          94250,00
+D11      000070 HENDERSON                         89750,00
+D11      000080 SPENSER                           89750,00
+D21      000060 PULASKI                           96170,00
+E11      000040 GEYER                             80175,00
+
+  6 record(s) selected.
+
+
+SELECT E.EMPNO, E.LASTNAME, E.WORKDEPT, E.SALARY, A.AVG_SALARY AS DEPT_AVG_SALARY, E.SALARY - A.AVG_SALARY AS DIFFERENCE FROM PRACTICE.EMPLOYEE E JOIN (SELECT WORKDEPT, DECIMAL(ROUND(AVG(SALARY), 2), 11, 2) AS AVG_SALARY FROM PRACTICE.EMPLOYEE GROUP BY WORKDEPT) AS A ON A.WORKDEPT = E.WORKDEPT ORDER BY E.WORKDEPT, E.EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT SALARY      DEPT_AVG_SALARY DIFFERENCE    
+------ ------------------------------ -------- ----------- --------------- --------------
+000010 HAAS                           A00        152750,00        93500,00       59250,00
+000030 KWAN                           A00         98250,00        93500,00        4750,00
+000180 RAMIREZ                        A00         29500,00        93500,00      -64000,00
+000020 THOMPSON                       B01         94250,00        77725,00       16525,00
+000170 JOHNSON                        B01         61200,00        77725,00      -16525,00
+000050 STERN                          D11         72250,00        67560,00        4690,00
+000070 HENDERSON                      D11         89750,00        67560,00       22190,00
+000080 SPENSER                        D11         89750,00        67560,00       22190,00
+000190 WILSON                         D11         54300,00        67560,00      -13260,00
+000200 SMITH                          D11         31750,00        67560,00      -35810,00
+000060 PULASKI                        D21         96170,00        53236,67       42933,33
+000090 LUCCHESSI                      D21         66500,00        53236,67       13263,33
+000100 CONNOR                         D21         49250,00        53236,67       -3986,67
+000110 QUINTANA                       D21         23800,00        53236,67      -29436,67
+000120 NICHOLLS                       D21         28420,00        53236,67      -24816,67
+000130 ADAMSON                        D21         55280,00        53236,67        2043,33
+000040 GEYER                          E11         80175,00        47763,75       32411,25
+000140 PIANKA                         E11         24680,00        47763,75      -23083,75
+000150 SANTOS                         E11         27900,00        47763,75      -19863,75
+000160 SANDERS                        E11         58300,00        47763,75       10536,25
+
+  20 record(s) selected.
+
+
+WITH DEPT_COUNT AS (SELECT WORKDEPT, COUNT(*) AS N FROM PRACTICE.EMPLOYEE GROUP BY WORKDEPT) SELECT WORKDEPT, N FROM DEPT_COUNT WHERE N > (SELECT AVG(DECIMAL(N, 9, 2)) FROM DEPT_COUNT) ORDER BY WORKDEPT
+
+WORKDEPT N          
+-------- -----------
+D11                5
+D21                6
+
+  2 record(s) selected.
+
+
