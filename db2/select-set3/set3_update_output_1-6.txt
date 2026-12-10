@@ -1,0 +1,185 @@
+SET SCHEMA PRACTICE
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, SALARY FROM PRACTICE.EMPLOYEE WHERE EMPNO = '000010'
+
+EMPNO  LASTNAME                       SALARY     
+------ ------------------------------ -----------
+000010 HAAS                             152750,00
+
+  1 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE SET SALARY = 75000 WHERE EMPNO = '000010'
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, SALARY FROM PRACTICE.EMPLOYEE WHERE EMPNO = '000010'
+
+EMPNO  LASTNAME                       SALARY     
+------ ------------------------------ -----------
+000010 HAAS                              75000,00
+
+  1 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, JOB FROM PRACTICE.EMPLOYEE WHERE EMPNO = '000020'
+
+EMPNO  LASTNAME                       JOB            
+------ ------------------------------ ---------------
+000020 THOMPSON                       MANAGER        
+
+  1 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE SET JOB = 'MANAGER' WHERE EMPNO = '000020'
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, JOB FROM PRACTICE.EMPLOYEE WHERE EMPNO = '000020'
+
+EMPNO  LASTNAME                       JOB            
+------ ------------------------------ ---------------
+000020 THOMPSON                       MANAGER        
+
+  1 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, WORKDEPT, BONUS FROM PRACTICE.EMPLOYEE WHERE WORKDEPT = 'D11' ORDER BY EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT BONUS      
+------ ------------------------------ -------- -----------
+000050 STERN                          D11           500,00
+000070 HENDERSON                      D11           600,00
+000080 SPENSER                        D11           500,00
+000190 WILSON                         D11           300,00
+000200 SMITH                          D11                -
+
+  5 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE SET BONUS = 1000 WHERE WORKDEPT = 'D11'
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, WORKDEPT, BONUS FROM PRACTICE.EMPLOYEE WHERE WORKDEPT = 'D11' ORDER BY EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT BONUS      
+------ ------------------------------ -------- -----------
+000050 STERN                          D11          1000,00
+000070 HENDERSON                      D11          1000,00
+000080 SPENSER                        D11          1000,00
+000190 WILSON                         D11          1000,00
+000200 SMITH                          D11          1000,00
+
+  5 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, SALARY FROM PRACTICE.EMPLOYEE ORDER BY EMPNO
+
+EMPNO  LASTNAME                       SALARY     
+------ ------------------------------ -----------
+000010 HAAS                              75000,00
+000020 THOMPSON                          94250,00
+000030 KWAN                              98250,00
+000040 GEYER                             80175,00
+000050 STERN                             72250,00
+000060 PULASKI                           96170,00
+000070 HENDERSON                         89750,00
+000080 SPENSER                           89750,00
+000090 LUCCHESSI                         66500,00
+000100 CONNOR                            49250,00
+000110 QUINTANA                          23800,00
+000120 NICHOLLS                          28420,00
+000130 ADAMSON                           55280,00
+000140 PIANKA                            24680,00
+000150 SANTOS                            27900,00
+000160 SANDERS                           58300,00
+000170 JOHNSON                           61200,00
+000180 RAMIREZ                           29500,00
+000190 WILSON                            54300,00
+000200 SMITH                             31750,00
+
+  20 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE SET SALARY = ROUND(SALARY * 1.05, 2)
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, SALARY FROM PRACTICE.EMPLOYEE ORDER BY EMPNO
+
+EMPNO  LASTNAME                       SALARY     
+------ ------------------------------ -----------
+000010 HAAS                              78750,00
+000020 THOMPSON                          98962,50
+000030 KWAN                             103162,50
+000040 GEYER                             84183,75
+000050 STERN                             75862,50
+000060 PULASKI                          100978,50
+000070 HENDERSON                         94237,50
+000080 SPENSER                           94237,50
+000090 LUCCHESSI                         69825,00
+000100 CONNOR                            51712,50
+000110 QUINTANA                          24990,00
+000120 NICHOLLS                          29841,00
+000130 ADAMSON                           58044,00
+000140 PIANKA                            25914,00
+000150 SANTOS                            29295,00
+000160 SANDERS                           61215,00
+000170 JOHNSON                           64260,00
+000180 RAMIREZ                           30975,00
+000190 WILSON                            57015,00
+000200 SMITH                             33337,50
+
+  20 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, COMM FROM PRACTICE.EMPLOYEE WHERE COMM IS NULL ORDER BY EMPNO
+
+EMPNO  LASTNAME                       COMM       
+------ ------------------------------ -----------
+000100 CONNOR                                   -
+000120 NICHOLLS                                 -
+000140 PIANKA                                   -
+000180 RAMIREZ                                  -
+000190 WILSON                                   -
+000200 SMITH                                    -
+
+  6 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE SET COMM = 0 WHERE COMM IS NULL
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, COMM FROM PRACTICE.EMPLOYEE WHERE COMM = 0 ORDER BY EMPNO
+
+EMPNO  LASTNAME                       COMM       
+------ ------------------------------ -----------
+000100 CONNOR                                0,00
+000120 NICHOLLS                              0,00
+000140 PIANKA                                0,00
+000180 RAMIREZ                               0,00
+000190 WILSON                                0,00
+000200 SMITH                                 0,00
+
+  6 record(s) selected.
+
+
+SELECT DEPTNO, DEPTNAME, LOCATION FROM PRACTICE.DEPARTMENT WHERE DEPTNO = 'A00'
+
+DEPTNO DEPTNAME                                 LOCATION                      
+------ ---------------------------------------- ------------------------------
+A00    HEADQUARTERS                             NEW YORK                      
+
+  1 record(s) selected.
+
+
+UPDATE PRACTICE.DEPARTMENT SET LOCATION = 'BOGOTA', DEPTNAME = 'HEADQUARTERS' WHERE DEPTNO = 'A00'
+DB20000I  The SQL command completed successfully.
+
+SELECT DEPTNO, DEPTNAME, LOCATION FROM PRACTICE.DEPARTMENT WHERE DEPTNO = 'A00'
+
+DEPTNO DEPTNAME                                 LOCATION                      
+------ ---------------------------------------- ------------------------------
+A00    HEADQUARTERS                             BOGOTA                        
+
+  1 record(s) selected.
+
+
