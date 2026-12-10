@@ -1,0 +1,197 @@
+SET SCHEMA PRACTICE
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, JOB, SALARY FROM PRACTICE.EMPLOYEE WHERE JOB = 'CLERK' AND SALARY < 30000 ORDER BY EMPNO
+
+EMPNO  LASTNAME                       JOB             SALARY     
+------ ------------------------------ --------------- -----------
+000110 QUINTANA                       CLERK              23800,00
+000120 NICHOLLS                       CLERK              28420,00
+000140 PIANKA                         CLERK              24680,00
+000150 SANTOS                         CLERK              27900,00
+000180 RAMIREZ                        CLERK              29500,00
+
+  5 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE SET SALARY = ROUND(SALARY * 1.10, 2) WHERE JOB = 'CLERK' AND SALARY < 30000
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, JOB, SALARY FROM PRACTICE.EMPLOYEE WHERE EMPNO IN ('000110', '000120', '000140', '000150', '000180') ORDER BY EMPNO
+
+EMPNO  LASTNAME                       JOB             SALARY     
+------ ------------------------------ --------------- -----------
+000110 QUINTANA                       CLERK              26180,00
+000120 NICHOLLS                       CLERK              31262,00
+000140 PIANKA                         CLERK              27148,00
+000150 SANTOS                         CLERK              30690,00
+000180 RAMIREZ                        CLERK              32450,00
+
+  5 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, HIREDATE, BONUS FROM PRACTICE.EMPLOYEE WHERE HIREDATE < '2010-01-01' ORDER BY EMPNO
+
+EMPNO  LASTNAME                       HIREDATE   BONUS      
+------ ------------------------------ ---------- -----------
+000010 HAAS                           01/01/1995     1000,00
+000020 THOMPSON                       10/10/2003      800,00
+000030 KWAN                           05/04/2005           -
+000040 GEYER                          17/08/1999      800,00
+000050 STERN                          14/09/2008      500,00
+000060 PULASKI                        30/09/2006      700,00
+000130 ADAMSON                        12/02/2008      500,00
+
+  7 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE SET BONUS = COALESCE(BONUS, 0) + 500 WHERE HIREDATE < '2010-01-01'
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, HIREDATE, BONUS FROM PRACTICE.EMPLOYEE WHERE HIREDATE < '2010-01-01' ORDER BY EMPNO
+
+EMPNO  LASTNAME                       HIREDATE   BONUS      
+------ ------------------------------ ---------- -----------
+000010 HAAS                           01/01/1995     1500,00
+000020 THOMPSON                       10/10/2003     1300,00
+000030 KWAN                           05/04/2005      500,00
+000040 GEYER                          17/08/1999     1300,00
+000050 STERN                          14/09/2008     1000,00
+000060 PULASKI                        30/09/2006     1200,00
+000130 ADAMSON                        12/02/2008     1000,00
+
+  7 record(s) selected.
+
+
+SELECT COUNT(*) AS NAMES_NOT_UPPER FROM PRACTICE.EMPLOYEE WHERE LASTNAME <> UPPER(LASTNAME)
+
+NAMES_NOT_UPPER
+---------------
+              0
+
+  1 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE SET LASTNAME = UPPER(LASTNAME)
+DB20000I  The SQL command completed successfully.
+
+SELECT COUNT(*) AS NAMES_NOT_UPPER FROM PRACTICE.EMPLOYEE WHERE LASTNAME <> UPPER(LASTNAME)
+
+NAMES_NOT_UPPER
+---------------
+              0
+
+  1 record(s) selected.
+
+
+SELECT PROJNO, PROJNAME, STARTDATE, ENDDATE FROM PRACTICE.PROJECT ORDER BY PROJNO
+
+PROJNO PROJNAME                                 STARTDATE  ENDDATE   
+------ ---------------------------------------- ---------- ----------
+AD1000 CORPORATE STRATEGY                       01/01/2024 -         
+AD3100 ADMIN SERVICES                           01/01/2024 -         
+AD3110 GENERAL ADMIN SYSTEMS                    01/02/2024 31/12/2025
+MA2100 WELD LINE AUTOMATION                     01/06/2023 -         
+MA2110 WELD LINE PROGRAMMING                    01/09/2023 30/06/2025
+OP1000 OPERATION SUPPORT                        01/03/2024 -         
+PL2100 WELD LINE PLANNING                       01/05/2024 31/03/2026
+
+  7 record(s) selected.
+
+
+UPDATE PRACTICE.PROJECT SET ENDDATE = CURRENT DATE + 30 DAYS WHERE ENDDATE IS NULL
+DB20000I  The SQL command completed successfully.
+
+SELECT PROJNO, PROJNAME, STARTDATE, ENDDATE FROM PRACTICE.PROJECT ORDER BY PROJNO
+
+PROJNO PROJNAME                                 STARTDATE  ENDDATE   
+------ ---------------------------------------- ---------- ----------
+AD1000 CORPORATE STRATEGY                       01/01/2024 09/01/2027
+AD3100 ADMIN SERVICES                           01/01/2024 09/01/2027
+AD3110 GENERAL ADMIN SYSTEMS                    01/02/2024 31/12/2025
+MA2100 WELD LINE AUTOMATION                     01/06/2023 09/01/2027
+MA2110 WELD LINE PROGRAMMING                    01/09/2023 30/06/2025
+OP1000 OPERATION SUPPORT                        01/03/2024 09/01/2027
+PL2100 WELD LINE PLANNING                       01/05/2024 31/03/2026
+
+  7 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, JOB, EDLEVEL FROM PRACTICE.EMPLOYEE WHERE JOB = 'ANALYST' ORDER BY EMPNO
+
+EMPNO  LASTNAME                       JOB             EDLEVEL
+------ ------------------------------ --------------- -------
+000030 KWAN                           ANALYST              20
+000100 CONNOR                         ANALYST              17
+000130 ADAMSON                        ANALYST              18
+000160 SANDERS                        ANALYST              18
+000170 JOHNSON                        ANALYST              19
+
+  5 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE SET JOB = 'SR ANALYST' WHERE JOB = 'ANALYST' AND EDLEVEL >= 18
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, JOB, EDLEVEL FROM PRACTICE.EMPLOYEE WHERE JOB IN ('ANALYST', 'SR ANALYST') ORDER BY EMPNO
+
+EMPNO  LASTNAME                       JOB             EDLEVEL
+------ ------------------------------ --------------- -------
+000030 KWAN                           SR ANALYST           20
+000100 CONNOR                         ANALYST              17
+000130 ADAMSON                        SR ANALYST           18
+000160 SANDERS                        SR ANALYST           18
+000170 JOHNSON                        SR ANALYST           19
+
+  5 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, WORKDEPT, SALARY FROM PRACTICE.EMPLOYEE WHERE WORKDEPT IN ('D11', 'D21', 'E11') ORDER BY WORKDEPT, EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT SALARY     
+------ ------------------------------ -------- -----------
+000050 STERN                          D11         72250,00
+000070 HENDERSON                      D11         89750,00
+000080 SPENSER                        D11         89750,00
+000190 WILSON                         D11         54300,00
+000200 SMITH                          D11         31750,00
+000060 PULASKI                        D21         96170,00
+000090 LUCCHESSI                      D21         66500,00
+000100 CONNOR                         D21         49250,00
+000110 QUINTANA                       D21         26180,00
+000120 NICHOLLS                       D21         31262,00
+000130 ADAMSON                        D21         55280,00
+000040 GEYER                          E11         80175,00
+000140 PIANKA                         E11         27148,00
+000150 SANTOS                         E11         30690,00
+000160 SANDERS                        E11         58300,00
+
+  15 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE SET SALARY = SALARY + 2000 WHERE WORKDEPT IN ('D11', 'D21', 'E11')
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, WORKDEPT, SALARY FROM PRACTICE.EMPLOYEE WHERE WORKDEPT IN ('D11', 'D21', 'E11') ORDER BY WORKDEPT, EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT SALARY     
+------ ------------------------------ -------- -----------
+000050 STERN                          D11         74250,00
+000070 HENDERSON                      D11         91750,00
+000080 SPENSER                        D11         91750,00
+000190 WILSON                         D11         56300,00
+000200 SMITH                          D11         33750,00
+000060 PULASKI                        D21         98170,00
+000090 LUCCHESSI                      D21         68500,00
+000100 CONNOR                         D21         51250,00
+000110 QUINTANA                       D21         28180,00
+000120 NICHOLLS                       D21         33262,00
+000130 ADAMSON                        D21         57280,00
+000040 GEYER                          E11         82175,00
+000140 PIANKA                         E11         29148,00
+000150 SANTOS                         E11         32690,00
+000160 SANDERS                        E11         60300,00
+
+  15 record(s) selected.
+
+
