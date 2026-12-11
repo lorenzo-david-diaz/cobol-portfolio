@@ -1,0 +1,303 @@
+SET SCHEMA PRACTICE
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, SALARY FROM PRACTICE.EMPLOYEE ORDER BY EMPNO
+
+EMPNO  LASTNAME                       SALARY     
+------ ------------------------------ -----------
+000010 HAAS                             152750,00
+000020 THOMPSON                          94250,00
+000030 KWAN                              98250,00
+000040 GEYER                             80175,00
+000050 STERN                             72250,00
+000060 PULASKI                           96170,00
+000070 HENDERSON                         89750,00
+000080 SPENSER                           89750,00
+000090 LUCCHESSI                         66500,00
+000100 CONNOR                            49250,00
+000110 QUINTANA                          23800,00
+000120 NICHOLLS                          28420,00
+000130 ADAMSON                           55280,00
+000140 PIANKA                            24680,00
+000150 SANTOS                            27900,00
+000160 SANDERS                           58300,00
+000170 JOHNSON                           61200,00
+000180 RAMIREZ                           29500,00
+000190 WILSON                            54300,00
+000200 SMITH                             31750,00
+
+  20 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE SET SALARY = ROUND(CASE WHEN SALARY < 40000 THEN SALARY * 1.03 WHEN SALARY <= 70000 THEN SALARY * 1.05 ELSE SALARY * 1.02 END, 2)
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, SALARY FROM PRACTICE.EMPLOYEE ORDER BY EMPNO
+
+EMPNO  LASTNAME                       SALARY     
+------ ------------------------------ -----------
+000010 HAAS                             155805,00
+000020 THOMPSON                          96135,00
+000030 KWAN                             100215,00
+000040 GEYER                             81778,50
+000050 STERN                             73695,00
+000060 PULASKI                           98093,40
+000070 HENDERSON                         91545,00
+000080 SPENSER                           91545,00
+000090 LUCCHESSI                         69825,00
+000100 CONNOR                            51712,50
+000110 QUINTANA                          24514,00
+000120 NICHOLLS                          29272,60
+000130 ADAMSON                           58044,00
+000140 PIANKA                            25420,40
+000150 SANTOS                            28737,00
+000160 SANDERS                           61215,00
+000170 JOHNSON                           64260,00
+000180 RAMIREZ                           30385,00
+000190 WILSON                            57015,00
+000200 SMITH                             32702,50
+
+  20 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, WORKDEPT, SALARY, BONUS FROM PRACTICE.EMPLOYEE ORDER BY WORKDEPT, EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT SALARY      BONUS      
+------ ------------------------------ -------- ----------- -----------
+000010 HAAS                           A00        155805,00     1000,00
+000030 KWAN                           A00        100215,00           -
+000180 RAMIREZ                        A00         30385,00           -
+000020 THOMPSON                       B01         96135,00      800,00
+000170 JOHNSON                        B01         64260,00           -
+000050 STERN                          D11         73695,00      500,00
+000070 HENDERSON                      D11         91545,00      600,00
+000080 SPENSER                        D11         91545,00      500,00
+000190 WILSON                         D11         57015,00      300,00
+000200 SMITH                          D11         32702,50           -
+000060 PULASKI                        D21         98093,40      700,00
+000090 LUCCHESSI                      D21         69825,00           -
+000100 CONNOR                         D21         51712,50           -
+000110 QUINTANA                       D21         24514,00           -
+000120 NICHOLLS                       D21         29272,60           -
+000130 ADAMSON                        D21         58044,00      500,00
+000040 GEYER                          E11         81778,50      800,00
+000140 PIANKA                         E11         25420,40           -
+000150 SANTOS                         E11         28737,00           -
+000160 SANDERS                        E11         61215,00      400,00
+
+  20 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE E SET BONUS = (SELECT ROUND(AVG(E2.SALARY) / 100, 2) FROM PRACTICE.EMPLOYEE E2 WHERE E2.WORKDEPT = E.WORKDEPT)
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, WORKDEPT, SALARY, BONUS FROM PRACTICE.EMPLOYEE ORDER BY WORKDEPT, EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT SALARY      BONUS      
+------ ------------------------------ -------- ----------- -----------
+000010 HAAS                           A00        155805,00      954,68
+000030 KWAN                           A00        100215,00      954,68
+000180 RAMIREZ                        A00         30385,00      954,68
+000020 THOMPSON                       B01         96135,00      801,98
+000170 JOHNSON                        B01         64260,00      801,98
+000050 STERN                          D11         73695,00      693,01
+000070 HENDERSON                      D11         91545,00      693,01
+000080 SPENSER                        D11         91545,00      693,01
+000190 WILSON                         D11         57015,00      693,01
+000200 SMITH                          D11         32702,50      693,01
+000060 PULASKI                        D21         98093,40      552,44
+000090 LUCCHESSI                      D21         69825,00      552,44
+000100 CONNOR                         D21         51712,50      552,44
+000110 QUINTANA                       D21         24514,00      552,44
+000120 NICHOLLS                       D21         29272,60      552,44
+000130 ADAMSON                        D21         58044,00      552,44
+000040 GEYER                          E11         81778,50      492,88
+000140 PIANKA                         E11         25420,40      492,88
+000150 SANTOS                         E11         28737,00      492,88
+000160 SANDERS                        E11         61215,00      492,88
+
+  20 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, WORKDEPT, SALARY FROM PRACTICE.EMPLOYEE WHERE WORKDEPT = 'D21' ORDER BY SALARY DESC, EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT SALARY     
+------ ------------------------------ -------- -----------
+000060 PULASKI                        D21         98093,40
+000090 LUCCHESSI                      D21         69825,00
+000130 ADAMSON                        D21         58044,00
+000100 CONNOR                         D21         51712,50
+000120 NICHOLLS                       D21         29272,60
+000110 QUINTANA                       D21         24514,00
+
+  6 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE E SET SALARY = (SELECT MAX(E2.SALARY) FROM PRACTICE.EMPLOYEE E2 WHERE E2.WORKDEPT = E.WORKDEPT) WHERE E.EMPNO = '000100'
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, WORKDEPT, SALARY FROM PRACTICE.EMPLOYEE WHERE WORKDEPT = 'D21' ORDER BY SALARY DESC, EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT SALARY     
+------ ------------------------------ -------- -----------
+000060 PULASKI                        D21         98093,40
+000100 CONNOR                         D21         98093,40
+000090 LUCCHESSI                      D21         69825,00
+000130 ADAMSON                        D21         58044,00
+000120 NICHOLLS                       D21         29272,60
+000110 QUINTANA                       D21         24514,00
+
+  6 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, WORKDEPT FROM PRACTICE.EMPLOYEE WHERE EMPNO IN (SELECT EMPNO FROM PRACTICE.EMP_PROJ WHERE PROJNO = 'AD3100') ORDER BY EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT
+------ ------------------------------ --------
+000020 THOMPSON                       B01     
+000170 JOHNSON                        B01     
+
+  2 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE SET WORKDEPT = 'E01' WHERE EMPNO IN (SELECT EMPNO FROM PRACTICE.EMP_PROJ WHERE PROJNO = 'AD3100')
+DB21034E  The command was processed as an SQL statement because it was not a 
+valid Command Line Processor command.  During SQL processing it returned:
+SQL0530N  The insert or update value of the FOREIGN KEY 
+"PRACTICE.EMPLOYEE.FK_EMP_DEPT" is not equal to any value of the parent key of 
+the parent table.  SQLSTATE=23503
+
+INSERT INTO PRACTICE.DEPARTMENT (DEPTNO, DEPTNAME, MGRNO, LOCATION) VALUES ('E01', 'SUPPORT SERVICES', NULL, 'NEW YORK')
+DB20000I  The SQL command completed successfully.
+
+UPDATE PRACTICE.EMPLOYEE SET WORKDEPT = 'E01' WHERE EMPNO IN (SELECT EMPNO FROM PRACTICE.EMP_PROJ WHERE PROJNO = 'AD3100')
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, WORKDEPT FROM PRACTICE.EMPLOYEE WHERE EMPNO IN (SELECT EMPNO FROM PRACTICE.EMP_PROJ WHERE PROJNO = 'AD3100') ORDER BY EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT
+------ ------------------------------ --------
+000020 THOMPSON                       E01     
+000170 JOHNSON                        E01     
+
+  2 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, JOB, SALARY, BONUS FROM PRACTICE.EMPLOYEE ORDER BY JOB, SALARY DESC, EMPNO
+
+EMPNO  LASTNAME                       JOB             SALARY      BONUS      
+------ ------------------------------ --------------- ----------- -----------
+000030 KWAN                           ANALYST           100215,00      954,68
+000100 CONNOR                         ANALYST            98093,40      552,44
+000170 JOHNSON                        ANALYST            64260,00      801,98
+000160 SANDERS                        ANALYST            61215,00      492,88
+000130 ADAMSON                        ANALYST            58044,00      552,44
+000090 LUCCHESSI                      CLERK              69825,00      552,44
+000200 SMITH                          CLERK              32702,50      693,01
+000180 RAMIREZ                        CLERK              30385,00      954,68
+000120 NICHOLLS                       CLERK              29272,60      552,44
+000150 SANTOS                         CLERK              28737,00      492,88
+000140 PIANKA                         CLERK              25420,40      492,88
+000110 QUINTANA                       CLERK              24514,00      552,44
+000070 HENDERSON                      DESIGNER           91545,00      693,01
+000080 SPENSER                        DESIGNER           91545,00      693,01
+000190 WILSON                         DESIGNER           57015,00      693,01
+000010 HAAS                           MANAGER           155805,00      954,68
+000060 PULASKI                        MANAGER            98093,40      552,44
+000020 THOMPSON                       MANAGER            96135,00      801,98
+000040 GEYER                          MANAGER            81778,50      492,88
+000050 STERN                          MANAGER            73695,00      693,01
+
+  20 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE E SET (SALARY, BONUS) = (SELECT E2.SALARY, E2.BONUS FROM PRACTICE.EMPLOYEE E2 WHERE E2.JOB = E.JOB ORDER BY E2.SALARY DESC, E2.EMPNO FETCH FIRST 1 ROW ONLY)
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, JOB, SALARY, BONUS FROM PRACTICE.EMPLOYEE ORDER BY JOB, SALARY DESC, EMPNO
+
+EMPNO  LASTNAME                       JOB             SALARY      BONUS      
+------ ------------------------------ --------------- ----------- -----------
+000030 KWAN                           ANALYST           100215,00      954,68
+000100 CONNOR                         ANALYST           100215,00      954,68
+000130 ADAMSON                        ANALYST           100215,00      954,68
+000160 SANDERS                        ANALYST           100215,00      954,68
+000170 JOHNSON                        ANALYST           100215,00      954,68
+000090 LUCCHESSI                      CLERK              69825,00      552,44
+000110 QUINTANA                       CLERK              69825,00      552,44
+000120 NICHOLLS                       CLERK              69825,00      552,44
+000140 PIANKA                         CLERK              69825,00      552,44
+000150 SANTOS                         CLERK              69825,00      552,44
+000180 RAMIREZ                        CLERK              69825,00      552,44
+000200 SMITH                          CLERK              69825,00      552,44
+000070 HENDERSON                      DESIGNER           91545,00      693,01
+000080 SPENSER                        DESIGNER           91545,00      693,01
+000190 WILSON                         DESIGNER           91545,00      693,01
+000010 HAAS                           MANAGER           155805,00      954,68
+000020 THOMPSON                       MANAGER           155805,00      954,68
+000040 GEYER                          MANAGER           155805,00      954,68
+000050 STERN                          MANAGER           155805,00      954,68
+000060 PULASKI                        MANAGER           155805,00      954,68
+
+  20 record(s) selected.
+
+
+SELECT PROJNO, PROJNAME, BUDGET FROM PRACTICE.PROJECT ORDER BY PROJNO
+
+PROJNO PROJNAME                                 BUDGET       
+------ ---------------------------------------- -------------
+AD1000 CORPORATE STRATEGY                           500000,00
+AD3100 ADMIN SERVICES                               150000,00
+AD3110 GENERAL ADMIN SYSTEMS                        200000,00
+MA2100 WELD LINE AUTOMATION                         350000,00
+MA2110 WELD LINE PROGRAMMING                        120000,00
+OP1000 OPERATION SUPPORT                             90000,00
+PL2100 WELD LINE PLANNING                            75000,00
+
+  7 record(s) selected.
+
+
+SELECT EP.PROJNO, E.LASTNAME, E.SALARY, EP.HOURS, ROUND(E.SALARY * EP.HOURS / 2000, 2) AS PART FROM PRACTICE.EMP_PROJ EP JOIN PRACTICE.EMPLOYEE E ON E.EMPNO = EP.EMPNO ORDER BY EP.PROJNO, E.EMPNO
+
+PROJNO LASTNAME                       SALARY      HOURS    PART                             
+------ ------------------------------ ----------- -------- ---------------------------------
+AD1000 HAAS                             155805,00   120,00         9348,30000000000000000000
+AD1000 KWAN                             100215,00    80,00         4008,60000000000000000000
+AD3100 THOMPSON                         155805,00   200,00        15580,50000000000000000000
+AD3100 JOHNSON                          100215,00   100,00         5010,75000000000000000000
+AD3110 PULASKI                          155805,00   180,00        14022,45000000000000000000
+AD3110 LUCCHESSI                         69825,00   600,00        20947,50000000000000000000
+AD3110 QUINTANA                          69825,00   450,00        15710,63000000000000000000
+AD3110 ADAMSON                          100215,00   300,00        15032,25000000000000000000
+MA2100 STERN                            155805,00   120,00         9348,30000000000000000000
+MA2100 HENDERSON                         91545,00   350,00        16020,38000000000000000000
+MA2110 HENDERSON                         91545,00   100,00         4577,25000000000000000000
+MA2110 SPENSER                           91545,00   500,00        22886,25000000000000000000
+MA2110 WILSON                            91545,00   420,00        19224,45000000000000000000
+OP1000 GEYER                            155805,00   150,00        11685,38000000000000000000
+OP1000 PIANKA                            69825,00   500,00        17456,25000000000000000000
+OP1000 SANDERS                          100215,00   400,00        20043,00000000000000000000
+PL2100 KWAN                             100215,00   300,00        15032,25000000000000000000
+PL2100 JOHNSON                          100215,00   250,00        12526,88000000000000000000
+
+  18 record(s) selected.
+
+
+UPDATE PRACTICE.PROJECT P SET BUDGET = (SELECT ROUND(SUM(E.SALARY * EP.HOURS / 2000), 2) FROM PRACTICE.EMP_PROJ EP JOIN PRACTICE.EMPLOYEE E ON E.EMPNO = EP.EMPNO WHERE EP.PROJNO = P.PROJNO)
+DB20000I  The SQL command completed successfully.
+
+SELECT PROJNO, PROJNAME, BUDGET FROM PRACTICE.PROJECT ORDER BY PROJNO
+
+PROJNO PROJNAME                                 BUDGET       
+------ ---------------------------------------- -------------
+AD1000 CORPORATE STRATEGY                            13356,90
+AD3100 ADMIN SERVICES                                20591,25
+AD3110 GENERAL ADMIN SYSTEMS                         65712,83
+MA2100 WELD LINE AUTOMATION                          25368,68
+MA2110 WELD LINE PROGRAMMING                         46687,95
+OP1000 OPERATION SUPPORT                             49184,63
+PL2100 WELD LINE PLANNING                            27559,13
+
+  7 record(s) selected.
+
+
