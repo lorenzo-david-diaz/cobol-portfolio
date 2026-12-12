@@ -1,0 +1,331 @@
+SET SCHEMA PRACTICE
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, BONUS, COMM FROM PRACTICE.EMPLOYEE ORDER BY EMPNO
+
+EMPNO  LASTNAME                       BONUS       COMM       
+------ ------------------------------ ----------- -----------
+000010 HAAS                               1000,00     4220,00
+000020 THOMPSON                            800,00     3300,00
+000030 KWAN                                     -     3060,00
+000040 GEYER                               800,00     3214,00
+000050 STERN                               500,00     2580,00
+000060 PULASKI                             700,00     2893,00
+000070 HENDERSON                           600,00     2380,00
+000080 SPENSER                             500,00     2092,00
+000090 LUCCHESSI                                -     1900,00
+000100 CONNOR                                   -           -
+000110 QUINTANA                                 -     1904,00
+000120 NICHOLLS                                 -           -
+000130 ADAMSON                             500,00     2022,00
+000140 PIANKA                                   -           -
+000150 SANTOS                                   -     1500,00
+000160 SANDERS                             400,00     1800,00
+000170 JOHNSON                                  -     2100,00
+000180 RAMIREZ                                  -           -
+000190 WILSON                              300,00           -
+000200 SMITH                                    -           -
+
+  20 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE E SET BONUS = NULL, COMM = 0 WHERE NOT EXISTS (SELECT 1 FROM PRACTICE.SALES S WHERE S.EMPNO = E.EMPNO)
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, BONUS, COMM FROM PRACTICE.EMPLOYEE ORDER BY EMPNO
+
+EMPNO  LASTNAME                       BONUS       COMM       
+------ ------------------------------ ----------- -----------
+000010 HAAS                                     -        0,00
+000020 THOMPSON                                 -        0,00
+000030 KWAN                                     -     3060,00
+000040 GEYER                                    -        0,00
+000050 STERN                                    -        0,00
+000060 PULASKI                                  -        0,00
+000070 HENDERSON                                -        0,00
+000080 SPENSER                                  -        0,00
+000090 LUCCHESSI                                -        0,00
+000100 CONNOR                                   -        0,00
+000110 QUINTANA                                 -        0,00
+000120 NICHOLLS                                 -        0,00
+000130 ADAMSON                                  -        0,00
+000140 PIANKA                                   -        0,00
+000150 SANTOS                                   -     1500,00
+000160 SANDERS                             400,00     1800,00
+000170 JOHNSON                                  -     2100,00
+000180 RAMIREZ                                  -        0,00
+000190 WILSON                                   -        0,00
+000200 SMITH                                    -        0,00
+
+  20 record(s) selected.
+
+
+COMMIT
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, NEW_SAL FROM PRACTICE.NEW_SALARY ORDER BY EMPNO
+
+EMPNO  NEW_SAL    
+------ -----------
+000090    70000,00
+000110    25500,00
+000999    99999,00
+
+  3 record(s) selected.
+
+
+SELECT E.EMPNO, E.LASTNAME, E.SALARY FROM PRACTICE.EMPLOYEE E WHERE E.EMPNO IN (SELECT EMPNO FROM PRACTICE.NEW_SALARY) ORDER BY E.EMPNO
+
+EMPNO  LASTNAME                       SALARY     
+------ ------------------------------ -----------
+000090 LUCCHESSI                         66500,00
+000110 QUINTANA                          23800,00
+
+  2 record(s) selected.
+
+
+SELECT COUNT(*) AS EMPLOYEES FROM PRACTICE.EMPLOYEE
+
+EMPLOYEES  
+-----------
+         20
+
+  1 record(s) selected.
+
+
+MERGE INTO PRACTICE.EMPLOYEE T USING PRACTICE.NEW_SALARY S ON T.EMPNO = S.EMPNO WHEN MATCHED THEN UPDATE SET SALARY = S.NEW_SAL
+DB20000I  The SQL command completed successfully.
+
+SELECT E.EMPNO, E.LASTNAME, E.SALARY FROM PRACTICE.EMPLOYEE E WHERE E.EMPNO IN (SELECT EMPNO FROM PRACTICE.NEW_SALARY) ORDER BY E.EMPNO
+
+EMPNO  LASTNAME                       SALARY     
+------ ------------------------------ -----------
+000090 LUCCHESSI                         70000,00
+000110 QUINTANA                          25500,00
+
+  2 record(s) selected.
+
+
+SELECT COUNT(*) AS EMPLOYEES FROM PRACTICE.EMPLOYEE
+
+EMPLOYEES  
+-----------
+         20
+
+  1 record(s) selected.
+
+
+COMMIT
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, WORKDEPT, SALARY FROM PRACTICE.EMPLOYEE WHERE WORKDEPT = 'D11' ORDER BY EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT SALARY     
+------ ------------------------------ -------- -----------
+000050 STERN                          D11         72250,00
+000070 HENDERSON                      D11         89750,00
+000080 SPENSER                        D11         89750,00
+000190 WILSON                         D11         54300,00
+000200 SMITH                          D11         31750,00
+
+  5 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, WORKDEPT, SALARY FROM FINAL TABLE (UPDATE PRACTICE.EMPLOYEE SET SALARY = ROUND(SALARY * 1.04, 2) WHERE WORKDEPT = 'D11') ORDER BY EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT SALARY     
+------ ------------------------------ -------- -----------
+000050 STERN                          D11         75140,00
+000070 HENDERSON                      D11         93340,00
+000080 SPENSER                        D11         93340,00
+000190 WILSON                         D11         56472,00
+000200 SMITH                          D11         33020,00
+
+  5 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, WORKDEPT, SALARY FROM PRACTICE.EMPLOYEE WHERE WORKDEPT = 'D11' ORDER BY EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT SALARY     
+------ ------------------------------ -------- -----------
+000050 STERN                          D11         75140,00
+000070 HENDERSON                      D11         93340,00
+000080 SPENSER                        D11         93340,00
+000190 WILSON                         D11         56472,00
+000200 SMITH                          D11         33020,00
+
+  5 record(s) selected.
+
+
+COMMIT
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, WORKDEPT, SALARY FROM OLD TABLE (UPDATE PRACTICE.EMPLOYEE SET SALARY = ROUND(SALARY * 1.06, 2) WHERE WORKDEPT = 'E11') ORDER BY EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT SALARY     
+------ ------------------------------ -------- -----------
+000040 GEYER                          E11         80175,00
+000140 PIANKA                         E11         24680,00
+000150 SANTOS                         E11         27900,00
+000160 SANDERS                        E11         58300,00
+
+  4 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, WORKDEPT, SALARY FROM PRACTICE.EMPLOYEE WHERE WORKDEPT = 'E11' ORDER BY EMPNO
+
+EMPNO  LASTNAME                       WORKDEPT SALARY     
+------ ------------------------------ -------- -----------
+000040 GEYER                          E11         84985,50
+000140 PIANKA                         E11         26160,80
+000150 SANTOS                         E11         29574,00
+000160 SANDERS                        E11         61798,00
+
+  4 record(s) selected.
+
+
+COMMIT
+DB20000I  The SQL command completed successfully.
+
+SELECT DECIMAL(ROUND(AVG(SALARY), 2), 11, 2) AS D21_AVG_SALARY FROM PRACTICE.EMPLOYEE WHERE WORKDEPT = 'D21'
+
+D21_AVG_SALARY
+--------------
+      54103,33
+
+  1 record(s) selected.
+
+
+SELECT EMPNO, LASTNAME, SALARY FROM PRACTICE.EMPLOYEE WHERE WORKDEPT = 'D21' ORDER BY EMPNO
+
+EMPNO  LASTNAME                       SALARY     
+------ ------------------------------ -----------
+000060 PULASKI                           96170,00
+000090 LUCCHESSI                         70000,00
+000100 CONNOR                            49250,00
+000110 QUINTANA                          25500,00
+000120 NICHOLLS                          28420,00
+000130 ADAMSON                           55280,00
+
+  6 record(s) selected.
+
+
+BEGIN
+  DECLARE v_empno  CHAR(6);
+  DECLARE v_salary DECIMAL(9,2);
+  DECLARE v_avg    DECIMAL(11,2);
+  DECLARE v_at_end SMALLINT DEFAULT 0;
+  DECLARE c1 CURSOR FOR
+    SELECT EMPNO, SALARY FROM PRACTICE.EMPLOYEE WHERE WORKDEPT = 'D21'
+    FOR UPDATE OF SALARY;
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_at_end = 1;
+
+  SELECT ROUND(AVG(SALARY), 2) INTO v_avg
+    FROM PRACTICE.EMPLOYEE WHERE WORKDEPT = 'D21';
+
+  OPEN c1;
+  FETCH c1 INTO v_empno, v_salary;
+  WHILE v_at_end = 0 DO
+    IF v_salary < v_avg THEN
+      UPDATE PRACTICE.EMPLOYEE
+         SET SALARY = ROUND(SALARY * 1.05, 2)
+       WHERE CURRENT OF c1;
+    END IF;
+    FETCH c1 INTO v_empno, v_salary;
+  END WHILE;
+  CLOSE c1;
+END
+DB20000I  The SQL command completed successfully.
+
+SELECT EMPNO, LASTNAME, SALARY FROM PRACTICE.EMPLOYEE WHERE WORKDEPT = 'D21' ORDER BY EMPNO
+
+EMPNO  LASTNAME                       SALARY     
+------ ------------------------------ -----------
+000060 PULASKI                           96170,00
+000090 LUCCHESSI                         70000,00
+000100 CONNOR                            51712,50
+000110 QUINTANA                          26775,00
+000120 NICHOLLS                          29841,00
+000130 ADAMSON                           55280,00
+
+  6 record(s) selected.
+
+
+COMMIT
+DB20000I  The SQL command completed successfully.
+
+SELECT WORKDEPT, EMPNO, LASTNAME, SALARY FROM (SELECT WORKDEPT, EMPNO, LASTNAME, SALARY, ROW_NUMBER() OVER (PARTITION BY WORKDEPT ORDER BY SALARY DESC, EMPNO) AS RN FROM PRACTICE.EMPLOYEE) AS T WHERE RN <= 3 ORDER BY WORKDEPT, SALARY DESC, EMPNO
+
+WORKDEPT EMPNO  LASTNAME                       SALARY     
+-------- ------ ------------------------------ -----------
+A00      000010 HAAS                             152750,00
+A00      000030 KWAN                              98250,00
+A00      000180 RAMIREZ                           29500,00
+B01      000020 THOMPSON                          94250,00
+B01      000170 JOHNSON                           61200,00
+D11      000070 HENDERSON                         93340,00
+D11      000080 SPENSER                           93340,00
+D11      000050 STERN                             75140,00
+D21      000060 PULASKI                           96170,00
+D21      000090 LUCCHESSI                         70000,00
+D21      000130 ADAMSON                           55280,00
+E11      000040 GEYER                             84985,50
+E11      000160 SANDERS                           61798,00
+E11      000150 SANTOS                            29574,00
+
+  14 record(s) selected.
+
+
+UPDATE PRACTICE.EMPLOYEE SET SALARY = ROUND(SALARY * 1.05, 2) WHERE EMPNO IN (SELECT EMPNO FROM (SELECT EMPNO, ROW_NUMBER() OVER (PARTITION BY WORKDEPT ORDER BY SALARY DESC, EMPNO) AS RN FROM PRACTICE.EMPLOYEE) AS T WHERE RN <= 3)
+DB20000I  The SQL command completed successfully.
+
+SELECT WORKDEPT, EMPNO, LASTNAME, SALARY FROM (SELECT WORKDEPT, EMPNO, LASTNAME, SALARY, ROW_NUMBER() OVER (PARTITION BY WORKDEPT ORDER BY SALARY DESC, EMPNO) AS RN FROM PRACTICE.EMPLOYEE) AS T WHERE RN <= 3 ORDER BY WORKDEPT, SALARY DESC, EMPNO
+
+WORKDEPT EMPNO  LASTNAME                       SALARY     
+-------- ------ ------------------------------ -----------
+A00      000010 HAAS                             160387,50
+A00      000030 KWAN                             103162,50
+A00      000180 RAMIREZ                           30975,00
+B01      000020 THOMPSON                          98962,50
+B01      000170 JOHNSON                           64260,00
+D11      000070 HENDERSON                         98007,00
+D11      000080 SPENSER                           98007,00
+D11      000050 STERN                             78897,00
+D21      000060 PULASKI                          100978,50
+D21      000090 LUCCHESSI                         73500,00
+D21      000130 ADAMSON                           58044,00
+E11      000040 GEYER                             89234,78
+E11      000160 SANDERS                           64887,90
+E11      000150 SANTOS                            31052,70
+
+  14 record(s) selected.
+
+
+ROLLBACK
+DB20000I  The SQL command completed successfully.
+
+SELECT WORKDEPT, EMPNO, LASTNAME, SALARY FROM (SELECT WORKDEPT, EMPNO, LASTNAME, SALARY, ROW_NUMBER() OVER (PARTITION BY WORKDEPT ORDER BY SALARY DESC, EMPNO) AS RN FROM PRACTICE.EMPLOYEE) AS T WHERE RN <= 3 ORDER BY WORKDEPT, SALARY DESC, EMPNO
+
+WORKDEPT EMPNO  LASTNAME                       SALARY     
+-------- ------ ------------------------------ -----------
+A00      000010 HAAS                             152750,00
+A00      000030 KWAN                              98250,00
+A00      000180 RAMIREZ                           29500,00
+B01      000020 THOMPSON                          94250,00
+B01      000170 JOHNSON                           61200,00
+D11      000070 HENDERSON                         93340,00
+D11      000080 SPENSER                           93340,00
+D11      000050 STERN                             75140,00
+D21      000060 PULASKI                           96170,00
+D21      000090 LUCCHESSI                         70000,00
+D21      000130 ADAMSON                           55280,00
+E11      000040 GEYER                             84985,50
+E11      000160 SANDERS                           61798,00
+E11      000150 SANTOS                            29574,00
+
+  14 record(s) selected.
+
+
+COMMIT
+DB20000I  The SQL command completed successfully.
+
