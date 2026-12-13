@@ -10,3 +10,16 @@ bin/
 obj/
 
 ~$*
+
+# GnuCOBOL output
+*.o
+*.so
+
+# Generated indexed and data files
+*.idx
+*.dat
+
+# Logs and OS junk
+*.log
+Thumbs.db
+desktop.ini
