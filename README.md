@@ -17,6 +17,8 @@ About 25 years of mainframe experience with COBOL, PL/I, FORTRAN and Assembler, 
 | ACCOUNT DDL | The ACCOUNT table for PostgreSQL, Db2 LUW and Db2 for z/OS | Db2, PostgreSQL | [`db2/ddl/`](db2/ddl/) |
 | ACCTINS | Db2 INSERT tests with embedded SQL (7 test cases) | Visual COBOL + Db2 LUW | [`db2/acctins/`](db2/acctins/) |
 | SELECT Set 1 | 15 single-table SELECT exercises | Db2 LUW | [`db2/select-set1/`](db2/select-set1/) |
+| SELECT Set 2 | 17 aggregate, join and subquery exercises | Db2 LUW | [`db2/select-set2/`](db2/select-set2/) |
+| SELECT and UPDATE Set 3 | 100 SELECT exercises in 10 groups and 24 UPDATE exercises in 4 groups, each with its verified output | Db2 LUW | [`db2/select-set3/`](db2/select-set3/) |
 | Db2 cheat sheet | My cumulative Db2 notes (PDF) | - | [`docs/Db2_Cheat_Sheet.pdf`](docs/Db2_Cheat_Sheet.pdf) |
 
 ---
@@ -96,6 +98,8 @@ Programs and scripts for IBM Db2, built around the `ACCOUNT` table of a banking 
 - **ACCOUNT DDL** - the same table defined for PostgreSQL, Db2 LUW and Db2 for z/OS (SPUFI format), with a comparison of the three. [`db2/ddl/`](db2/ddl/)
 - **ACCTINS** - a COBOL program with embedded SQL that runs seven INSERT tests and checks the SQLCODE of each: a complete row, default values, a duplicate key (-803), two check constraints (-545), an invalid date (-181) and a missing NOT NULL column (-407). It rolls back at the end so it can be run again. **Result: 7 of 7 tests pass.** [`db2/acctins/`](db2/acctins/)
 - **SELECT Set 1** - 15 single-table queries (WHERE, BETWEEN, LIKE, IN, IS NULL, COALESCE, CASE, FETCH FIRST), with the setup script and the complete output. **All 15 returned the expected rows.** [`db2/select-set1/`](db2/select-set1/)
+- **SELECT Set 2** - 17 queries on aggregate functions, GROUP BY, HAVING, joins and subqueries, with deliberate NULL traps and a department without employees. **Every query returned the expected number of rows.** [`db2/select-set2/`](db2/select-set2/)
+- **SELECT and UPDATE Set 3** - 100 SELECT exercises in ten groups, from `SELECT *` to window functions, recursive CTEs and `ROLLUP`, and 24 UPDATE exercises in four groups, from changing one salary to `MERGE`, cursors and transactions, on a six-table PRACTICE database. Each group has its script and its output, and every UPDATE group starts from restored data checked by a verification script. The setup, backup and restore scripts are in [`db2/select-update-100-24/`](db2/select-update-100-24/). [`db2/select-set3/`](db2/select-set3/)
 - **Db2 cheat sheet** - my cumulative notes: environments, SQLCODEs and SQLSTATEs, building COBOL/Db2 programs on the PC and on z/OS, and everyday procedures. [`docs/Db2_Cheat_Sheet.pdf`](docs/Db2_Cheat_Sheet.pdf)
 
 ---
@@ -104,4 +108,4 @@ Programs and scripts for IBM Db2, built around the `ACCOUNT` table of a banking 
 
 Written and tested by Lorenzo David Díaz, with help from Claude (Anthropic's AI assistant) as a coding and review assistant and in preparing the documentation.
 
-Coming next: more SELECT and UPDATE exercises, and a banking system capstone project with batch (JCL/COBOL/Db2) and online (CICS) components.
+Coming next: Db2 LOAD/UNLOAD and cursors exercises, and a banking system capstone project with batch (JCL/COBOL/Db2) and online (CICS) components.
