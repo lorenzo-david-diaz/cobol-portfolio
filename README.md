@@ -109,3 +109,9 @@ Programs and scripts for IBM Db2, built around the `ACCOUNT` table of a banking 
 Written and tested by Lorenzo David Díaz, with help from Claude (Anthropic's AI assistant) as a coding and review assistant and in preparing the documentation.
 
 Coming next: Db2 LOAD/UNLOAD and cursors exercises, and a banking system capstone project with batch (JCL/COBOL/Db2) and online (CICS) components.
+
+---
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
